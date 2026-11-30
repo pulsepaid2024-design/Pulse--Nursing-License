@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse Nursing Coaching | Communicative English Model Test</title>
+<style>
+:root{--navy:#102b52;--blue:#1769aa;--pale:#eef5ff;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#edf2f8;color:#172033;line-height:1.5}
+header{background:linear-gradient(120deg,#102b52,#1769aa);color:#fff;text-align:center;padding:25px 15px}
+header h1{margin:0;font-size:27px;letter-spacing:.5px}
+header h2{margin:7px 0 3px;font-size:20px}
+header p{margin:4px 0;font-size:14px}
+.wrap{max-width:900px;margin:20px auto;padding:0 12px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
+.info div{background:white;border-radius:10px;padding:12px;text-align:center;box-shadow:0 2px 8px #102b5212}
+.info strong{display:block;color:var(--navy);font-size:18px}
+.instructions,.question,.result{background:white;border-radius:12px;padding:17px;margin:13px 0;box-shadow:0 2px 10px #102b5210}
+.instructions h3{margin:0 0 8px;color:var(--navy)}
+.instructions p{margin:5px 0}
+.timer{position:sticky;top:0;background:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 2px 8px #0002;display:flex;justify-content:space-between;align-items:center;z-index:5;margin-bottom:12px;font-weight:bold}
+#time{color:var(--red);font-size:20px}
+.section{color:var(--blue);font-weight:bold;margin:22px 0 8px;border-bottom:2px solid #d9e7f8;padding-bottom:5px}
+.question h3{font-size:16px;margin:0 0 10px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.option{border:1px solid #d4dce8;border-radius:8px;padding:9px 11px;cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.option:hover{background:var(--pale);border-color:var(--blue)}
+.option input{margin-top:4px;accent-color:var(--blue)}
+button{border:0;border-radius:9px;padding:12px 22px;font-size:16px;font-weight:bold;cursor:pointer}
+#submit{background:var(--green);color:#fff;display:block;margin:22px auto}
+#submit:hover{filter:brightness(.94)}
+#retry{background:var(--blue);color:white;margin-top:12px}
+.result{display:none;border:2px solid #cfe3d6}
+.result h2{color:var(--green);margin-top:0}
+.review{padding:12px 0;border-top:1px solid #e5eaf0}
+.correct{color:var(--green);font-weight:bold}.wrong{color:var(--red);font-weight:bold}
+footer{text-align:center;color:#667085;padding:20px;font-size:13px}
+@media(max-width:600px){.info{grid-template-columns:1fr}.options{grid-template-columns:1fr}header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>PULSE NURSING COACHING</h1>
+  <h2>Communicative English — Model Test</h2>
+  <p>For BSc Nursing | Diploma in Nursing | Midwifery</p>
+  <p>লাইসেন্স পরীক্ষার প্রস্তুতি</p>
+</header>
+<main class="wrap">
+  <div class="info">
+    <div>পূর্ণমান<strong>৫০</strong></div>
+    <div>সময়<strong>৪০ মিনিট</strong></div>
+    <div>প্রশ্ন<strong>৫০টি MCQ</strong></div>
+  </div>
+  <section class="instructions" id="studentInfo">
+    <h3>শিক্ষার্থীর তথ্য</h3>
+    <label for="studentName"><strong>Student Name / শিক্ষার্থীর নাম *</strong></label>
+    <input id="studentName" type="text" required maxlength="80" placeholder="আপনার পূর্ণ নাম লিখুন"
+      style="display:block;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px">
+    <label for="studentRoll"><strong>Roll / রোল (ঐচ্ছিক)</strong></label>
+    <input id="studentRoll" type="text" maxlength="30" placeholder="আপনার রোল লিখুন"
+      style="display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:16px">
+  </section>
+  <section class="instructions">
+    <h3>পরীক্ষার নির্দেশনা</h3>
+    <p>১। প্রতিটি প্রশ্নের মান ১। মোট নম্বর ৫০।</p>
+    <p>২। প্রতিটি প্রশ্নের জন্য একটি সঠিক উত্তর নির্বাচন করুন।</p>
+    <p>৩। সময় শেষ হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে।</p>
+    <p>৪। Submit করার পর প্রাপ্ত নম্বর ও সঠিক উত্তর দেখা যাবে।</p>
+  </section>
+  <div class="timer"><span>সময় বাকি</span><span id="time">40:00</span></div>
+  <form id="quiz">
+    <div id="questions"></div>
+    <button id="submit" type="submit">Submit Exam / পরীক্ষা জমা দিন</button>
+  </form>
+  <section class="result" id="result" aria-live="polite"></section>
+</main>
+<footer>© Pulse Nursing Coaching | Practice with confidence</footer>
+<script>
+const questions = [
+["Choose the correct sentence.",["He go to hospital every day.","He goes to the hospital every day.","He going to hospital every day.","He gone to hospital every day."],1,"Subject-Verb Agreement"],
+["What is the plural form of “child”? ",["Childs","Childes","Children","Childrens"],2,"Vocabulary"],
+["Choose the correct article: She is ___ honest nurse.",["a","an","the","no article"],1,"Articles"],
+["Choose the correct preposition: The patient is suffering ___ fever.",["by","with","from","at"],2,"Prepositions"],
+["What is the past tense of “teach”?",["Teached","Taught","Tought","Teaching"],1,"Tense"],
+["Choose the synonym of “assist”.",["Help","Harm","Stop","Refuse"],0,"Vocabulary"],
+["Choose the antonym of “increase”.",["Expand","Grow","Decrease","Improve"],2,"Vocabulary"],
+["Identify the noun in the sentence: “The doctor examined the patient.”",["Examined","The","Doctor","Patiently"],2,"Parts of Speech"],
+["Choose the correct pronoun: Rina and ___ are classmates.",["me","I","my","mine"],1,"Pronouns"],
+["Choose the correct form: They ___ working now.",["is","am","are","be"],2,"Tense"],
+["Change into passive voice: “The nurse checks the patient.”",["The patient checked the nurse.","The patient is checked by the nurse.","The patient was checking the nurse.","The nurse is checked by the patient."],1,"Voice"],
+["Choose the correct question tag: You are a nurse, ___?",["are you","aren't you","don't you","won't you"],1,"Sentence Structure"],
+["Choose the correct spelling.",["Necesary","Neccessary","Necessary","Necessery"],2,"Spelling"],
+["Choose the correct preposition: She is good ___ English.",["in","on","at","for"],2,"Prepositions"],
+["What is the comparative form of “good”?",["Gooder","More good","Best","Better"],3,"Degree"],
+["Choose the correct sentence.",["I have seen him yesterday.","I saw him yesterday.","I had see him yesterday.","I seeing him yesterday."],1,"Tense"],
+["What does “BP” commonly stand for in healthcare?",["Body Pain","Blood Pressure","Basic Pulse","Body Pressure"],1,"Healthcare Vocabulary"],
+["Choose the correct meaning of “urgent”.",["Not important","Needing immediate attention","Very slow","Optional"],1,"Vocabulary"],
+["Choose the correct article: He is ___ university student.",["a","an","the","no article"],0,"Articles"],
+["Identify the adjective: “The patient is stable.”",["Patient","Is","Stable","The"],2,"Parts of Speech"],
+["Choose the correct form: If I ___ time, I will help you.",["have","had","has","having"],0,"Conditional"],
+["Choose the correct preposition: The medicine should be taken ___ meals.",["between","among","before","beside"],2,"Prepositions"],
+["What is the opposite of “conscious”?",["Aware","Alert","Unconscious","Responsive"],2,"Vocabulary"],
+["Choose the correct indirect speech: He said, “I am tired.”",["He said that I am tired.","He said that he was tired.","He says he tired.","He told that he is tired."],1,"Narration"],
+["Choose the correct verb: Neither of the students ___ absent.",["are","were","is","have"],2,"Subject-Verb Agreement"],
+["Which one is a polite request?",["Give me water.","You must give water.","Could you please give me some water?","Water now."],2,"Communication Skills"],
+["What should you do first when meeting a patient?",["Ignore the patient","Greet and introduce yourself","Start treatment without speaking","Ask unrelated questions"],1,"Communication Skills"],
+["Which phrase is appropriate to ask a patient about pain?",["Where is your pain?","Why are you noisy?","Stop talking.","You are wrong."],0,"Communication Skills"],
+["Choose the correct response to “Thank you.”",["Never mind you.","You're welcome.","I don't know.","No question."],1,"Communication Skills"],
+["Which is an open-ended question?",["Do you have pain?","Are you married?","Can you walk?","How are you feeling today?"],3,"Communication Skills"],
+["Choose the correct sentence.",["She don't like tea.","She doesn't likes tea.","She doesn't like tea.","She not like tea."],2,"Grammar"],
+["Fill in the blank: The meeting starts ___ 9 a.m.",["in","on","at","by"],2,"Prepositions"],
+["Choose the correct plural of “diagnosis”.",["Diagnosises","Diagnoses","Diagnosis","Diagnos"],1,"Vocabulary"],
+["Which word is a verb?",["Quickly","Beautiful","Administer","Careful"],2,"Parts of Speech"],
+["Choose the correct form: I ___ here since 2020.",["live","am living","have lived","lived"],2,"Tense"],
+["Choose the correct conjunction: Take rest ___ you will recover soon.",["and","but","although","because"],0,"Conjunctions"],
+["What is the meaning of “advice”?",["A suggestion or recommendation","A disease","A medicine","An examination"],0,"Vocabulary"],
+["Choose the correct sentence.",["The information are useful.","The information is useful.","Informations are useful.","An information are useful."],1,"Grammar"],
+["Choose the correct preposition: The patient was admitted ___ Monday.",["at","in","on","by"],2,"Prepositions"],
+["Which expression shows empathy?",["That is not my problem.","I understand this may be difficult for you.","Don't worry about it.","You should be quiet."],1,"Communication Skills"],
+["Choose the correct passive form: “They will discharge the patient.”",["The patient will be discharged by them.","The patient is discharged by them.","The patient was discharged by them.","The patient has discharge."],0,"Voice"],
+["Choose the correct word: The patient needs immediate ___.",["attention","attentive","attend","attended"],0,"Vocabulary"],
+["Choose the correct form: Each nurse ___ a duty roster.",["have","has","are having","were"],1,"Subject-Verb Agreement"],
+["What is the full form of “ICU”?",["Intensive Care Unit","Internal Check Unit","Immediate Care Union","International Care Unit"],0,"Healthcare Vocabulary"],
+["Choose the correct sentence for giving instructions.",["You should wash your hands before the procedure.","You washing hands procedure.","You washed hands tomorrow.","You should to wash hands."],0,"Communication Skills"],
+["Choose the correct meaning of “recover”.",["Become ill","Get better","Become weak","Fall down"],1,"Vocabulary"],
+["Fill in the blank: She has been working here ___ five years.",["since","for","from","during"],1,"Prepositions"],
+["Choose the correct superlative form of “little” (quantity).",["Littlest","Less","Least","More little"],2,"Degree"],
+["Which is the most appropriate way to confirm understanding?",["You understand, right?","Can you explain in your own words what you will do?","I will not explain again.","Just sign here."],1,"Communication Skills"],
+["Choose the correct sentence.",["The nurses was kind.","The nurse were kind.","The nurses were kind.","The nurses is kind."],2,"Grammar"]
+];
+function escapeHtml(value){return value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+const sections = ["Grammar & Parts of Speech","Vocabulary & Healthcare English","Communication Skills"];
+const host = document.getElementById('questions');
+let lastSection = "";
+questions.forEach((q,i)=>{
+  if(i===0) host.insertAdjacentHTML('beforeend',`<div class="section">${sections[0]}</div>`);
+  if(i===16) host.insertAdjacentHTML('beforeend',`<div class="section">${sections[1]}</div>`);
+  if(i===25) host.insertAdjacentHTML('beforeend',`<div class="section">${sections[2]}</div>`);
+  const opts=q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(65+j)}. ${o}</span></label>`).join('');
+  host.insertAdjacentHTML('beforeend',`<section class="question" id="question${i}"><h3>${i+1}. ${q[0]}</h3><div class="options">${opts}</div></section>`);
+});
+let remaining=40*60, submitted=false;
+const timerEl=document.getElementById('time');
+const timer=setInterval(()=>{
+  if(submitted)return;
+  remaining--;
+  const m=Math.floor(remaining/60),s=remaining%60;
+  timerEl.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  if(remaining<=0){clearInterval(timer);finish(true);}
+},1000);
+function finish(auto=false){
+ if(submitted)return;
+ const studentName = document.getElementById('studentName').value.trim();
+ const studentRoll = document.getElementById('studentRoll').value.trim();
+ if(!studentName){alert('পরীক্ষা শুরু/জমা দেওয়ার আগে শিক্ষার্থীর নাম লিখুন।');document.getElementById('studentName').focus();return;}
+ submitted=true;clearInterval(timer);
+ let score=0,answered=0,review='';
+ questions.forEach((q,i)=>{
+   const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+   if(chosen)answered++;
+   const right=q[2],isRight=chosen && Number(chosen.value)===right;
+   if(isRight)score++;
+   review+=`<div class="review"><strong>${i+1}. ${q[0]}</strong><br><span class="${isRight?'correct':'wrong'}">${isRight?'সঠিক':'ভুল / উত্তর দেওয়া হয়নি'}</span><br>সঠিক উত্তর: <strong>${String.fromCharCode(65+right)}. ${q[1][right]}</strong></div>`;
+ });
+ document.querySelectorAll('input').forEach(x=>x.disabled=true);
+ document.getElementById('submit').disabled=true;
+ const result=document.getElementById('result');
+ result.style.display='block';
+ result.innerHTML=`<h2>পরীক্ষার ফলাফল</h2><p><strong>শিক্ষার্থীর নাম:</strong> ${escapeHtml(studentName)}</p><p><strong>রোল:</strong> ${escapeHtml(studentRoll || 'উল্লেখ করা হয়নি')}</p><p><strong>প্রাপ্ত নম্বর:</strong> ${score} / 50</p><p><strong>সঠিক উত্তর:</strong> ${score} | <strong>ভুল/অনুত্তর:</strong> ${50-score} | <strong>উত্তর দিয়েছেন:</strong> ${answered}</p><p><strong>${auto?'সময় শেষ হওয়ায় পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হয়েছে।':'আপনার পরীক্ষা সফলভাবে জমা হয়েছে।'}</strong></p><h3>উত্তর ও ব্যাখ্যা যাচাই</h3>${review}<button id="retry" onclick="location.reload()">পরীক্ষা আবার দিন</button>`;
+ result.scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('quiz').addEventListener('submit',e=>{e.preventDefault();if(confirm('আপনি কি পরীক্ষা জমা দিতে চান?'))finish(false);});
+</script>
+</body>
+</html>
