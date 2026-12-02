@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পালস নার্সিং কোচিং | গড় ও বয়স মডেল টেস্ট</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--green:#087f5b;--pale:#eef7ff;--ink:#172b4d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#e8f4ff,#f2fff8);font-family:"Noto Sans Bengali","SolaimanLipi",Arial,sans-serif;color:var(--ink);line-height:1.65}
+.wrap{max-width:850px;margin:20px auto;padding:14px}
+header{background:linear-gradient(120deg,#073b67,#087f5b);color:white;text-align:center;padding:24px 16px;border-radius:18px;box-shadow:0 8px 24px #1234}
+header h1{margin:0;font-size:clamp(24px,5vw,34px);font-weight:900}
+header h2{margin:6px 0 0;font-size:21px}
+.pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pill{background:#ffffff22;border:1px solid #ffffff66;padding:4px 13px;border-radius:30px;font-weight:bold}
+.panel{background:white;margin-top:16px;padding:18px;border-radius:15px;box-shadow:0 4px 16px #1231}
+input[type=text]{width:100%;padding:13px;border:2px solid #b8d5e8;border-radius:10px;font:inherit;font-size:17px;margin-top:6px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#timer{font-size:22px;font-weight:900;color:#b42318;background:#fff0ee;padding:6px 14px;border-radius:10px}
+.section{margin:22px 0 10px;padding:10px 14px;background:#dff3eb;border-left:5px solid var(--green);border-radius:8px;font-size:21px;font-weight:900}
+.question{border:1px solid #d9e5ef;border-radius:12px;padding:15px;margin:12px 0;background:#fff}
+.qtitle{font-weight:800;font-size:18px;margin-bottom:10px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+label.option{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid #d5e2ec;border-radius:9px;cursor:pointer;background:#fbfdff}
+label.option:has(input:checked){border-color:var(--blue);background:#eaf4ff}
+input[type=radio]{accent-color:var(--blue);transform:scale(1.15)}
+button{border:0;border-radius:11px;padding:13px 22px;font:inherit;font-weight:900;font-size:17px;cursor:pointer}
+#submit{background:var(--green);color:white;width:100%;margin-top:16px}
+#reset{background:#e8eef4;color:#183b56;margin-top:12px}
+#result{display:none;text-align:center;border:2px solid var(--green)}
+.score{font-size:42px;font-weight:1000;color:var(--green)}
+.small{color:#526779;font-size:14px}
+@media(max-width:560px){.options{grid-template-columns:1fr}.wrap{padding:9px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>পালস নার্সিং কোচিং</h1>
+<h2>মডেল টেস্ট – গড় ও বয়স</h2>
+<div class="pills"><span class="pill">পূর্ণমান: ২৫</span><span class="pill">সময়: ২৫ মিনিট</span><span class="pill">প্রতি প্রশ্ন: ১</span></div>
+</header>
+<div class="panel">
+<label for="student"><b>শিক্ষার্থীর নাম লিখুন</b></label>
+<input id="student" type="text" placeholder="আপনার পূর্ণ নাম">
+<div class="topline" style="margin-top:15px"><b>সময় বাকি</b><div id="timer">২৫:০০</div></div>
+<p class="small">সব প্রশ্নের উত্তর নির্বাচন করে “পরীক্ষা জমা দিন” বাটনে চাপ দিন। সময় শেষ হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে।</p>
+</div>
+<form id="quiz" class="panel">
+<div class="section">গড় (Average) – ১ থেকে ১৩</div>
+<div id="average"></div>
+<div class="section">বয়স (Age) – ১৪ থেকে ২৫</div>
+<div id="age"></div>
+<button id="submit" type="submit">পরীক্ষা জমা দিন</button>
+</form>
+<div id="result" class="panel">
+<h2>পরীক্ষার ফলাফল</h2><div class="score" id="score"></div>
+<p id="resultName"></p><p id="correctCount"></p><p id="wrongCount"></p><p id="blankCount"></p>
+<button id="reset" type="button" onclick="location.reload()">আবার পরীক্ষা দিন</button>
+</div>
+<p class="small" style="text-align:center">© পালস নার্সিং কোচিং</p>
+</div>
+<script>
+const questions = [
+["১০, ২০, ৩০, ৪০ ও ৫০-এর গড় কত?",["২৫","৩০","৩৫","৪০"],1],
+["৫টি সংখ্যার গড় ২০ হলে সংখ্যাগুলোর যোগফল কত?",["৮০","৯০","১০০","১২০"],2],
+["৬টি সংখ্যার গড় ১৫। একটি সংখ্যা ২০ হলে বাকি ৫টি সংখ্যার যোগফল কত?",["৬০","৭০","৮০","৯০"],1],
+["প্রথম ১০টি স্বাভাবিক সংখ্যার গড় কত?",["৫","৫.৫","৬","৬.৫"],1],
+["৪ জনের বয়সের গড় ২৫ বছর। মোট বয়স কত?",["৮০","৯০","১০০","১১০"],2],
+["২০, ২৫, ৩০ ও ৩৫-এর গড় কত?",["২৫","২৭.৫","৩০","৩২.৫"],1],
+["৮টি সংখ্যার গড় ১২। প্রতিটি সংখ্যার সঙ্গে ৩ যোগ করলে নতুন গড় কত হবে?",["১২","১৩","১৫","১৮"],2],
+["৫টি সংখ্যার গড় ১৮। একটি সংখ্যা বাদ দেওয়ার পর গড় ১৬ হলে বাদ দেওয়া সংখ্যাটি কত?",["২৪","২৬","২৮","৩০"],1],
+["১০ জন শিক্ষার্থীর গড় নম্বর ৬০। মোট নম্বর কত?",["৫০০","৫৫০","৬০০","৬৫০"],2],
+["১৫, ২০, ২৫, ৩০ ও ৩৫-এর গড় কত?",["২০","২৫","৩০","৩৫"],1],
+["৬টি সংখ্যার গড় ১০। আরও একটি সংখ্যা ২৪ যোগ করলে নতুন গড় কত?",["১১","১২","১৩","১৪"],1],
+["৪টি সংখ্যার গড় ১৬। তিনটি সংখ্যার যোগফল ৪২ হলে চতুর্থ সংখ্যাটি কত?",["২০","২২","২৪","২৬"],2],
+["৩০ জন শিক্ষার্থীর গড় বয়স ১৮ বছর। মোট বয়স কত?",["৪৮০","৫০০","৫৪০","৫৬০"],2],
+["পিতার বয়স ৪০ বছর এবং ছেলের বয়স ১০ বছর। তাদের বয়সের অনুপাত কত?",["২:১","৩:১","৪:১","৫:১"],2],
+["রহিমের বয়স ২০ বছর। ৫ বছর পর তার বয়স কত হবে?",["২২","২৩","২৫","৩০"],2],
+["পিতার বয়স ছেলের বয়সের ৩ গুণ। ছেলের বয়স ১০ বছর হলে পিতার বয়স কত?",["২০","২৫","৩০","৪০"],2],
+["দুই ভাইয়ের বয়সের যোগফল ৩০ বছর। বড় ভাইয়ের বয়স ১৮ বছর হলে ছোট ভাইয়ের বয়স কত?",["১০","১২","১৪","১৬"],1],
+["মায়ের বয়স ৩৬ বছর এবং মেয়ের বয়স ১২ বছর। ৬ বছর পর তাদের বয়সের অনুপাত কত হবে?",["২:১","৭:৩","৪:১","৫:২"],1],
+["৫ বছর আগে করিমের বয়স ছিল ১৫ বছর। বর্তমানে তার বয়স কত?",["১৮","১৯","২০","২৫"],2],
+["পিতার বর্তমান বয়স ৪৫ বছর। ৫ বছর পর পিতার বয়স কত হবে?",["৪৮","৫০","৫৫","৬০"],1],
+["পিতা ও পুত্রের বয়সের যোগফল ৬০ বছর। পিতার বয়স পুত্রের বয়সের ৪ গুণ হলে পুত্রের বয়স কত?",["১০","১২","১৫","২০"],1],
+["দুই ব্যক্তির বয়সের অনুপাত ৫:৩ এবং বয়সের পার্থক্য ১০ বছর। ছোট ব্যক্তির বয়স কত?",["১০","১৫","২০","২৫"],1],
+["৩ বছর আগে বাবার বয়স ছেলের বয়সের ৪ গুণ ছিল। বর্তমানে ছেলের বয়স ১২ বছর হলে বাবার বর্তমান বয়স কত?",["৩৬","৩৯","৪২","৪৫"],1],
+["একজন ব্যক্তির বয়স তার ছেলের বয়সের দ্বিগুণ। ১০ বছর পর তাদের বয়সের যোগফল ৮০ বছর হবে। বর্তমানে ছেলের বয়স কত?",["২০","২৫","৩০","৩৫"],0],
+["৫ বছর পর পিতা ও পুত্রের বয়সের যোগফল ৭০ বছর হবে। বর্তমানে তাদের বয়সের যোগফল কত?",["৫০","৫৫","৬০","৬৫"],2]
+];
+const labels=["ক","খ","গ","ঘ"];
+function render(list,start,target){
+ const root=document.getElementById(target);
+ list.forEach((q,i)=>{
+  const n=start+i, box=document.createElement("div"); box.className="question";
+  const title=document.createElement("div");title.className="qtitle";title.textContent=n+". "+q[0];box.appendChild(title);
+  const opts=document.createElement("div");opts.className="options";
+  q[1].forEach((v,j)=>{
+   const lab=document.createElement("label");lab.className="option";
+   const inp=document.createElement("input");inp.type="radio";inp.name="q"+n;inp.value=j;
+   const span=document.createElement("span");span.textContent=labels[j]+") "+v;
+   lab.append(inp,span);opts.appendChild(lab);
+  });
+  box.appendChild(opts);root.appendChild(box);
+ });
+}
+render(questions.slice(0,13),1,"average");render(questions.slice(13),14,"age");
+let remaining=25*60, finished=false;
+const timer=document.getElementById("timer");
+const interval=setInterval(()=>{
+ if(finished)return;
+ remaining--;
+ timer.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
+ if(remaining<=0){clearInterval(interval);finish();}
+},1000);
+document.getElementById("quiz").addEventListener("submit",e=>{e.preventDefault();finish();});
+function finish(){
+ if(finished)return;
+ const name=document.getElementById("student").value.trim();
+ if(!name && remaining>0){alert("পরীক্ষা জমা দেওয়ার আগে শিক্ষার্থীর নাম লিখুন।");document.getElementById("student").focus();return;}
+ finished=true;clearInterval(interval);
+ let correct=0,answered=0;
+ questions.forEach((q,i)=>{
+  const chosen=document.querySelector('input[name="q'+(i+1)+'"]:checked');
+  if(chosen){answered++;if(Number(chosen.value)===q[2])correct++;}
+ });
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").textContent=correct+" / ২৫";
+ document.getElementById("resultName").textContent="শিক্ষার্থী: "+(name||"নাম দেওয়া হয়নি");
+ document.getElementById("correctCount").textContent="সঠিক উত্তর: "+correct;
+ document.getElementById("wrongCount").textContent="ভুল উত্তর: "+(answered-correct);
+ document.getElementById("blankCount").textContent="উত্তর দেওয়া হয়নি: "+(25-answered);
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body></html>
