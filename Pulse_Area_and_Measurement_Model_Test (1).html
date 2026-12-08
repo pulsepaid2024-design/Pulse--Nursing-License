@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পালস নার্সিং কোচিং | ক্ষেত্রফল ও পরিমাপ মডেল টেস্ট</title>
+<style>
+:root{--navy:#102b50;--blue:#1769aa;--green:#16834a;--bg:#eef4fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;color:#172536;line-height:1.65}
+header{background:linear-gradient(120deg,#102b50,#1769aa);color:white;text-align:center;padding:24px 14px}
+header h1{margin:0;font-size:25px} header p{margin:6px 0 0}
+.wrap{max-width:850px;margin:20px auto;padding:0 12px}
+.card{background:white;border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #18395b12}
+label{display:block;font-weight:700;margin-bottom:7px}
+input[type=text]{width:100%;padding:12px;border:1px solid #b9c8d8;border-radius:8px;font:inherit;font-size:16px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pill{background:#e8f2ff;color:#124e83;padding:6px 12px;border-radius:20px;font-weight:700}
+.q{border-bottom:1px solid #e5ebf1;padding:16px 0}
+.q:last-child{border:0}.q h3{font-size:17px;margin:0 0 10px}
+.opt{display:block;padding:8px 10px;margin:6px 0;border:1px solid #dce5ee;border-radius:8px;cursor:pointer;font-weight:400}
+.opt:hover{background:#f3f8fd}
+.opt input{margin-right:8px;transform:scale(1.1)}
+button{border:0;border-radius:9px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer}
+#submit{background:var(--green);color:white;width:100%;font-size:17px}
+#submit:disabled{opacity:.6;cursor:not-allowed}
+#result{display:none;text-align:center;border:2px solid #16834a}
+.score{font-size:38px;color:var(--green);font-weight:800}
+.small{font-size:13px;color:#5a6b7c}
+footer{text-align:center;color:#64748b;padding:18px}
+</style>
+</head>
+<body>
+<header>
+  <h1>পালস নার্সিং কোচিং</h1>
+  <p>গণিত মডেল টেস্ট — ক্ষেত্রফল ও পরিমাপ</p>
+  <div class="meta" style="justify-content:center">
+    <span class="pill">পূর্ণমান: ২৫</span><span class="pill">সময়: ২৫ মিনিট</span><span class="pill">প্রতি প্রশ্ন: ১ নম্বর</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <label for="student">শিক্ষার্থীর নাম লিখুন</label>
+    <input id="student" type="text" placeholder="আপনার সম্পূর্ণ নাম" autocomplete="name">
+    <p class="small">নাম লিখে সব প্রশ্নের উত্তর নির্বাচন করুন। শেষে “পরীক্ষা জমা দিন” চাপুন।</p>
+  </section>
+  <form id="quiz" class="card">
+    <div id="questions"></div>
+    <button id="submit" type="submit">পরীক্ষা জমা দিন</button>
+  </form>
+  <section id="result" class="card" aria-live="polite">
+    <h2>আপনার পরীক্ষার ফলাফল</h2>
+    <div id="studentResult"></div>
+    <div class="score" id="score"></div>
+    <p id="remark"></p>
+    <p class="small">এই ফলাফলটি এই ডিভাইসের স্ক্রিনে দেখানো হয়েছে।</p>
+    <button type="button" onclick="location.reload()" style="background:#1769aa;color:white">আবার পরীক্ষা দিন</button>
+  </section>
+</main>
+<footer>© পালস নার্সিং কোচিং</footer>
+<script>
+const questions = [
+["একটি আয়তক্ষেত্রের দৈর্ঘ্য ১২ মিটার এবং প্রস্থ ৮ মিটার। ক্ষেত্রফল কত?",["২০ বর্গমিটার","৪০ বর্গমিটার","৯৬ বর্গমিটার","১০০ বর্গমিটার"],2],
+["একটি বর্গক্ষেত্রের এক বাহু ৯ সেমি হলে ক্ষেত্রফল কত?",["১৮ বর্গসেমি","৩৬ বর্গসেমি","৮১ বর্গসেমি","৯০ বর্গসেমি"],2],
+["দৈর্ঘ্য ১৫ মিটার ও প্রস্থ ৬ মিটার হলে আয়তক্ষেত্রের পরিসীমা কত?",["২১ মিটার","৩৬ মিটার","৪২ মিটার","৯০ মিটার"],2],
+["একটি বর্গক্ষেত্রের পরিসীমা ৪৮ সেমি। এক বাহুর দৈর্ঘ্য কত?",["৮ সেমি","১০ সেমি","১২ সেমি","১৬ সেমি"],2],
+["ত্রিভুজের ভূমি ১০ সেমি ও উচ্চতা ৮ সেমি হলে ক্ষেত্রফল কত?",["১৮ বর্গসেমি","৪০ বর্গসেমি","৮০ বর্গসেমি","৯০ বর্গসেমি"],1],
+["একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে ক্ষেত্রফল কত? (π = ২২/৭)",["৪৪ বর্গসেমি","৮৮ বর্গসেমি","১৫৪ বর্গসেমি","৩০৮ বর্গসেমি"],2],
+["বৃত্তের ব্যাস ১৪ সেমি হলে পরিধি কত? (π = ২২/৭)",["২২ সেমি","৪৪ সেমি","৮৮ সেমি","১৫৪ সেমি"],1],
+["১ বর্গমিটার সমান কত বর্গসেন্টিমিটার?",["১০০","১,০০০","১০,০০০","১,০০,০০০"],2],
+["১ কিলোমিটার সমান কত মিটার?",["১০০","৫০০","১,০০০","১০,০০০"],2],
+["২.৫ মিটার সমান কত সেন্টিমিটার?",["২৫","২৫০","২,৫০০","২৫,০০০"],1],
+["৩ কেজি ২৫০ গ্রাম সমান কত গ্রাম?",["৩২৫","১,২৫০","৩,০২৫","৩,২৫০"],3],
+["৫ লিটার সমান কত মিলিলিটার?",["৫০","৫০০","৫,০০০","৫০,০০০"],2],
+["একটি আয়তাকার জমির ক্ষেত্রফল ২৪০ বর্গমিটার এবং দৈর্ঘ্য ২০ মিটার। প্রস্থ কত?",["১০ মিটার","১২ মিটার","১৫ মিটার","২০ মিটার"],1],
+["একটি বর্গক্ষেত্রের ক্ষেত্রফল ১৪৪ বর্গসেমি। এক বাহু কত?",["১০ সেমি","১১ সেমি","১২ সেমি","১৪ সেমি"],2],
+["একটি আয়তক্ষেত্রের পরিসীমা ৫০ মিটার, দৈর্ঘ্য ১৫ মিটার। প্রস্থ কত?",["৫ মিটার","১০ মিটার","১৫ মিটার","২০ মিটার"],1],
+["১ হেক্টর সমান কত বর্গমিটার?",["১,০০০","৫,০০০","১০,০০০","১,০০,০০০"],2],
+["১ একর প্রায় কত বর্গমিটার?",["৪০৪.৭","১,০০০","২,০৪৭","১০,০০০"],0],
+["একটি সামান্তরিকের ভূমি ১২ সেমি ও উচ্চতা ৫ সেমি। ক্ষেত্রফল কত?",["১৭","৩০","৬০","১২০ বর্গসেমি"],2],
+["একটি ট্রাপিজিয়ামের সমান্তরাল বাহু ৮ ও ১২ সেমি এবং উচ্চতা ৫ সেমি। ক্ষেত্রফল কত?",["৪০","৫০","৬০","১০০ বর্গসেমি"],1],
+["ঘনকের এক বাহু ৪ সেমি হলে আয়তন কত?",["১৬","৩২","৬৪","৯৬ ঘনসেমি"],2],
+["একটি আয়তঘনের দৈর্ঘ্য ৫, প্রস্থ ৪ ও উচ্চতা ৩ সেমি। আয়তন কত?",["১২","২০","৬০","৮০ ঘনসেমি"],2],
+["১ ঘনমিটার সমান কত লিটার?",["১০","১০০","১,০০০","১০,০০০"],2],
+["একটি ঘরের মেঝের দৈর্ঘ্য ৬ মিটার ও প্রস্থ ৪ মিটার। মেঝের ক্ষেত্রফল কত?",["১০","২০","২৪","৩০ বর্গমিটার"],2],
+["একটি বর্গাকার মাঠের এক বাহু ২৫ মিটার। মাঠটির চারপাশের দৈর্ঘ্য কত?",["৫০","৭৫","১০০","৬২৫ মিটার"],2],
+["দৈর্ঘ্য ১০% বৃদ্ধি এবং প্রস্থ অপরিবর্তিত থাকলে আয়তক্ষেত্রের ক্ষেত্রফল কত শতাংশ বৃদ্ধি পাবে?",["৫%","১০%","২০%","১০০%"],1]
+];
+const root=document.getElementById("questions");
+questions.forEach((q,i)=>{
+ const section=document.createElement("section"); section.className="q";
+ const h=document.createElement("h3"); h.textContent=`${i+1}. ${q[0]}`; section.appendChild(h);
+ q[1].forEach((option,j)=>{
+  const lab=document.createElement("label"); lab.className="opt";
+  const radio=document.createElement("input"); radio.type="radio"; radio.name=`q${i}`; radio.value=j;
+  lab.appendChild(radio); lab.appendChild(document.createTextNode(`${"কখগঘ"[j]}. ${option}`)); section.appendChild(lab);
+ });
+ root.appendChild(section);
+});
+document.getElementById("quiz").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=document.getElementById("student").value.trim();
+ if(!name){alert("অনুগ্রহ করে আগে শিক্ষার্থীর নাম লিখুন।");document.getElementById("student").focus();return;}
+ let score=0, unanswered=0;
+ questions.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+  if(!selected) unanswered++; else if(Number(selected.value)===q[2]) score++;
+ });
+ if(unanswered && !confirm(`${unanswered}টি প্রশ্নের উত্তর দেওয়া হয়নি। তবুও জমা দেবেন?`)) return;
+ document.getElementById("studentResult").textContent=`শিক্ষার্থী: ${name}`;
+ document.getElementById("score").textContent=`${score} / 25`;
+ document.getElementById("remark").textContent=score>=20?"চমৎকার ফলাফল!":score>=15?"ভালো হয়েছে। আরও অনুশীলন করো।":score>=10?"আরও প্রস্তুতি প্রয়োজন।":"নিয়মিত অনুশীলন চালিয়ে যাও।";
+ document.getElementById("result").style.display="block";
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body>
+</html>
