@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মিডওয়াইফারি মডেল টেস্ট | পালস নার্সিং কোচিং</title>
+<style>
+:root{--navy:#123b68;--blue:#1769aa;--pale:#eaf4ff;--green:#16845b;--ink:#1d2939}
+*{box-sizing:border-box}body{margin:0;background:#eef4fa;color:var(--ink);font-family:"Noto Sans Bengali","SolaimanLipi",Arial,sans-serif}
+header{background:linear-gradient(120deg,#103b68,#1677b8);color:#fff;padding:24px 16px;text-align:center}
+header h1{font-size:clamp(22px,4vw,32px);margin:0 0 6px}header p{margin:4px 0;opacity:.95}
+.wrap{max-width:900px;margin:22px auto;padding:0 14px}
+.panel{background:#fff;border-radius:14px;padding:18px;box-shadow:0 5px 20px #173d6414;margin-bottom:16px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.pill{background:var(--pale);color:var(--navy);padding:8px 12px;border-radius:30px;font-weight:700}
+button{border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+button.secondary{background:#e5edf5;color:#173d64}button:disabled{opacity:.5;cursor:not-allowed}
+.progress{height:9px;background:#e6edf4;border-radius:10px;overflow:hidden;margin-top:14px}.bar{height:100%;background:#20a477;width:0;transition:.2s}
+.qtop{display:flex;justify-content:space-between;gap:10px;color:#60758a;font-size:14px}
+.question{font-size:19px;font-weight:750;line-height:1.55;margin:12px 0}
+.options{display:grid;gap:10px}.opt{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #d7e1eb;border-radius:10px;cursor:pointer;background:#fff}
+.opt:hover{background:#f3f8fd}.opt input{margin-top:5px;accent-color:#1769aa}.opt.correct{border-color:#16845b;background:#eaf8f1}.opt.wrong{border-color:#c63c3c;background:#fff0f0}
+.feedback{margin-top:12px;font-weight:700}.muted{color:#64748b;font-size:14px}
+.controls{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result{text-align:center}.score{font-size:42px;color:var(--green);font-weight:800}
+.question-card{padding:16px 0;border-bottom:1px solid #dce6ef}.question-card:last-child{border-bottom:0}
+.question-card .question{margin:9px 0 12px}.review-item{padding:13px 0;border-bottom:1px solid #e5edf4}.review-item:last-child{border:0}
+footer{text-align:center;color:#6b7f92;padding:20px;font-size:13px}
+@media(max-width:520px){.panel{padding:14px}.question{font-size:17px}.controls button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>পালস নার্সিং কোচিং</h1>
+  <p>মিডওয়াইফারি মডেল টেস্ট</p>
+  <p>বিষয়: বেসিক সায়েন্স • মাইক্রোবায়োলজি, ইমিউনাইজেশন ও স্টেরিলাইজেশন</p>
+</header>
+<main class="wrap">
+  <section class="panel" id="intro">
+    <div class="meta"><span class="pill">মোট প্রশ্ন: ৫১টি</span><span class="pill">প্রতি প্রশ্ন: ১ নম্বর</span><span class="pill">সময়: ৫০ মিনিট</span></div>
+    <p>প্রদত্ত বইয়ের ছবিতে থাকা ১৯–৬৯ নম্বর প্রশ্নগুলো থেকে এই অনুশীলনী তৈরি করা হয়েছে। প্রতিটি প্রশ্নে একটি উত্তর নির্বাচন করুন। কয়েকটি প্রশ্নে বইয়ে একাধিক সঠিক অপশন দেওয়া আছে—সেগুলোতে সব সঠিক অপশন নির্বাচন করতে হবে।</p>
+    <p class="muted">নোট: প্রশ্ন ও উত্তর বইয়ের ছবিতে মুদ্রিত তথ্য অনুসারে সাজানো হয়েছে।</p>
+    <button onclick="startTest()">টেস্ট শুরু করুন</button>
+  </section>
+  <section class="panel" id="test" hidden>
+    <div class="meta"><span class="pill">মোট প্রশ্ন: ৫১টি</span><span class="pill" id="timer">৫০:০০</span><span class="pill" id="answered">উত্তর দিয়েছেন: ০/৫১</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div id="allQuestions"></div>
+    <div class="controls">
+      <button id="submit" onclick="finish()">টেস্ট জমা দিন</button>
+    </div>
+  </section>
+  <section class="panel result" id="result" hidden></section>
+</main>
+<footer>পালস নার্সিং কোচিং • শিক্ষার্থীদের অনুশীলনের জন্য</footer>
+<script>
+const questions = [
+{n:19,q:"Acid pH are—",o:["Less than 7","Greater than 7","14","7"],a:[0]},
+{n:20,q:"Urine pH level are—",o:["7","6–7","4.5–8.0","3"],a:[2]},
+{n:21,q:"Which is killed vaccine?",o:["Rabies","OPV","Rubella","Mumps","Measles"],a:[0]},
+{n:22,q:"Live attenuated vaccine are—",o:["BCG","Measles","Cholera","Oral polio","Rabies"],a:[0,3]},
+{n:23,q:"Pentavalent vaccine include—",o:["Haemophilus influenza","Hepatitis B","DPT","BCG","Rubella"],a:[0,1,2]},
+{n:24,q:"Essential component of bacterium is—",o:["Pilli","Cell wall","Mitochondria","Nucleoid","Cell membrane"],a:[1,3,4]},
+{n:25,q:"Acid fast bacilli are—",o:["Mycobacterium tuberculosis","Clostridium tetani","Mycobacterium bovis","Escherichia coli","Staphylococcus aureus"],a:[0,2]},
+{n:26,q:"Spore are killed by—",o:["Autoclave","Boiling at 100°C temperature","Hot air oven","70% alcohol","Ethylene oxide"],a:[0,2,4]},
+{n:27,q:"Materials that can be sterilize by autoclave—",o:["Mask","Sharp instruments","Oil","OT dress","Test tube with swab stick"],a:[0,2]},
+{n:28,q:"Indication of blood culture—",o:["Food poisoning","Enteric fever","Brucellosis","Meningitis","Pneumonia"],a:[1,2,3,4]},
+{n:29,q:"Active-passive immunization is given in—",o:["Hepatitis B infection","Malaria","Rabies","Tuberculosis","Tetanus"],a:[0,2,4]},
+{n:30,q:"Killed vaccine are—",o:["BCG vaccine","MMR vaccine","Oral polio vaccine","Tetanus toxoid vaccine","Hepatitis B vaccine"],a:[2,3,4]},
+{n:31,q:"Disinfection agents are—",o:["Formaldehyde","Ethylene oxide","Gentian violet","Penicillin","Glutaraldehyde"],a:[0,4]},
+{n:32,q:"Common parasitic disease in Bangladesh are—",o:["Helminthiasis","Malaria","Kala-azar","Dengue","Influenza"],a:[0,1,2]},
+{n:33,q:"Common helminthes infection in Bangladesh—",o:["Round worm","Leprosy","Hookworm","Tuberculosis","Malaria"],a:[0,2]},
+{n:34,q:"Physical method of sterilization are—",o:["Autoclave","Radiation","Ethylene oxide","Filtration","Acids & alkalis"],a:[0,1,3]},
+{n:35,q:"What type of vaccine is BCG—",o:["Killed vaccine","Double vaccine","Live attenuated vaccine","Combined vaccine"],a:[2]},
+{n:36,q:"Passive immunity against tetanus obtained by the administration of—",o:["DPT","OPV","TT","TIG"],a:[3]},
+{n:37,q:"BCG vaccine is given to prevent—",o:["Tetanus","Measles","Tuberculosis","Whooping cough"],a:[2]},
+{n:38,q:"Which vaccine is recommended as early as possible after birth?",o:["MMR","BCG","DPT","Hepatitis B"],a:[1]},
+{n:39,q:"Sterilization can be done by—",o:["Pasteurization","Autoclaving","Washing","Ethylene oxide"],a:[1]},
+{n:40,q:"Most effective method of sterilization—",o:["Boiling","Autoclaving","Drying","Rinse"],a:[1]},
+{n:41,q:"Spore killing sterilization methods is—",o:["Boiling","Autoclaving","Hot air oven","Disinfectant"],a:[1]},
+{n:42,q:"Father of microbiology—",o:["Louis Pasteur","Leeuwenhoek","Ruska","Robert Koch"],a:[1]},
+{n:43,q:"Who discovered vibrio cholera?",o:["Robert Koch","Ronald Ross","A. Necholair","Alexander Fleming"],a:[0]},
+{n:44,q:"Who discovered the mycobacterium leprae bacilli?",o:["Edward Jenner","Yersin","Loeffler","Gerhard Armauer Hansen"],a:[3]},
+{n:45,q:"Streptomycin antibiotic was discovered by?",o:["Alexander Fleming","Waksman","Frankel","Neisser"],a:[1]},
+{n:46,q:"Who discovered antibiotic penicillin?",o:["Alexander Fleming","Edward Jenner","Waksman","None of these"],a:[0]},
+{n:47,q:"BCG is a—",o:["Live attenuated vaccine","Killed vaccine","Toxoid","Immunoglobulin"],a:[0]},
+{n:48,q:"AIDS is caused by—",o:["Retrovirus","Prion","Rhabdovirus","Retro prison"],a:[0]},
+{n:49,q:"Pus forming forms are called as—",o:["Pyoderma","Pyogenic","Pyogen","None of the above"],a:[1]},
+{n:50,q:"Salmonella typhi is causative organism of—",o:["Yellow fever","Scarlet fever","Dengue fever","Enteric fever"],a:[3]},
+{n:51,q:"Dose of BCG vaccine is—",o:["0.2–0.5 ml","0.1 ml","0.05 ml","0.2 to 0.3 ml"],a:[2]},
+{n:52,q:"The incubation period of diphtheria is—",o:["Up to 2 weeks","Up to 1 week","2–4 weeks","None of these"],a:[1]},
+{n:53,q:"BCG vaccine is for the prevention of—",o:["Brucellosis","Diphtheria","Botulism","Tuberculosis"],a:[3]},
+{n:54,q:"The causative agent of tetanus is—",o:["Clostridium botulinum","C. tetani","C. welchii","C. perfringens"],a:[1]},
+{n:55,q:"Dengue virus is transmitted from man to man by the—",o:["Sand fly","Ticks","Aedes aegypti","Culex"],a:[2]},
+{n:56,q:"Which is most severely affected in kala-azar?",o:["Liver","Spleen","Adrenal gland","Bone marrow"],a:[1]},
+{n:57,q:"Man is intermediate host for—",o:["Guinea worm","Filarial","Malaria","Kala-azar"],a:[2]},
+{n:58,q:"Which is not vaccine of EPI?",o:["Hepatitis B","Polio","Rota virus","Tetanus"],a:[2]},
+{n:59,q:"Essential structure of bacteria—",o:["Pilli","Cell wall","Spore","Fimbria"],a:[1]},
+{n:60,q:"Acid fast bacilli is—",o:["E. coli","Mycobacterium tuberculosis","C. tetani","Staphylococcus aureus"],a:[1]},
+{n:61,q:"Who is regarded as the father of medical microbiology?",o:["Leeuwenhoek","Robert Hook","Louis Pasteur","Robert Koch"],a:[2]},
+{n:62,q:"The term virus was coined by—",o:["Tort","Martinus Beijerinck","Dmitri Ivanovsky","Meyer"],a:[1]},
+{n:63,q:"Bacteriophage were first discovered by—",o:["Leeuwenhoek","Robert Hook","Louis Pasteur","Robert Koch"],a:[2]},
+{n:64,q:"Cancer causing viruses were discovered by—",o:["Tort","Peyton Rous","Enders","Stanley"],a:[1]},
+{n:65,q:"Which sterilization method is most popular and useful?",o:["Boiling","Autoclave","Sunlight","Ionizing radiation"],a:[1]},
+{n:66,q:"A substance that triggers an immune response in the body is called—",o:["Antibody","Antigen","Antibiotic","Antiviral"],a:[1]},
+{n:67,q:"The primary reservoir for the bacterium that causes cholera is—",o:["Soil","Water","Animals","Insects"],a:[1]},
+{n:68,q:"Which of the following is a method that kills endospores?",o:["Boiling","Pasteurization","Autoclaving","UV radiation"],a:[2]},
+{n:69,q:"The cell wall of bacteria is primarily composed of—",o:["Chitin","Cellulose","Peptidoglycan","Cellulose"],a:[2]}
+];
+let answers={},remaining=50*60,clock=null,submitted=false;
+const $=id=>document.getElementById(id);
+function startTest(){
+ $("intro").hidden=true;$("test").hidden=false;renderAll();
+ clock=setInterval(()=>{remaining--;let m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');$("timer").textContent=m+":"+s;if(remaining<=0)finish();},1000);
+}
+function renderAll(){
+ const host=$("allQuestions");host.innerHTML="";
+ questions.forEach((q,idx)=>{
+   const card=document.createElement("section");card.className="question-card";
+   const heading=document.createElement("div");heading.className="qtop";
+   heading.innerHTML=`<strong>প্রশ্ন ${idx+1}</strong><span>বইয়ের প্রশ্ন ${q.n}</span>`;
+   const title=document.createElement("div");title.className="question";title.textContent=q.q;
+   const opts=document.createElement("div");opts.className="options";
+   const multi=q.a.length>1;
+   q.o.forEach((v,i)=>{
+     const lab=document.createElement("label");lab.className="opt";
+     const inp=document.createElement("input");inp.type=multi?"checkbox":"radio";inp.name="q"+idx;inp.value=i;
+     inp.checked=(answers[idx]||[]).includes(i);
+     inp.addEventListener("change",()=>{
+       answers[idx]=[...document.querySelectorAll(`input[name="q${idx}"]:checked`)].map(x=>+x.value);
+       updateProgress();
+     });
+     const span=document.createElement("span");span.textContent=String.fromCharCode(97+i)+") "+v;
+     lab.append(inp,span);opts.append(lab);
+   });
+   card.append(heading,title,opts);host.append(card);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ const count=Object.values(answers).filter(a=>a&&a.length).length;
+ $("answered").textContent=`উত্তর দিয়েছেন: ${count}/${questions.length}`;
+ $("bar").style.width=(count/questions.length*100)+"%";
+}
+function finish(){
+ if(submitted)return;submitted=true;if(clock)clearInterval(clock);
+ let score=0;
+ questions.forEach((q,i)=>{let a=(answers[i]||[]).slice().sort(),b=q.a.slice().sort();if(a.length===b.length&&a.every((v,j)=>v===b[j]))score++;});
+ $("test").hidden=true;$("result").hidden=false;
+ $("result").innerHTML=`<h2>টেস্ট সম্পন্ন হয়েছে</h2><div class="score">${score}/${questions.length}</div><p>আপনার প্রাপ্ত নম্বর</p><p>${Math.round(score/questions.length*100)}% সঠিক</p><button onclick="showReview()">উত্তর ও পর্যালোচনা দেখুন</button> <button class="secondary" onclick="location.reload()">আবার পরীক্ষা দিন</button><div id="review" style="text-align:left;margin-top:20px"></div>`;
+}
+function showReview(){
+ let el=$("review");
+ el.innerHTML=questions.map((q,i)=>{
+   let right=q.a.map(x=>String.fromCharCode(97+x)+") "+q.o[x]).join("; ");
+   let mine=(answers[i]||[]).map(x=>String.fromCharCode(97+x)+") "+q.o[x]).join("; ")||"উত্তর দেওয়া হয়নি";
+   return `<div class="review-item"><b>${i+1}. ${q.q}</b><p>আপনার উত্তর: ${mine}</p><p style="color:#16845b">বইয়ের উত্তর: ${right}</p></div>`;
+ }).join("");
+}
+</script>
+</body>
+</html>
