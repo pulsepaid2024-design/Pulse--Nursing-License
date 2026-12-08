@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পালস নার্সিং কোচিং | Basic Science Model Test</title>
+<style>
+:root{--navy:#123b68;--blue:#1769aa;--pale:#eaf4ff;--green:#16845b;--ink:#1d2939}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:var(--ink);font-family:Arial,'Noto Sans Bengali',sans-serif;line-height:1.5}
+header{background:linear-gradient(120deg,#103b68,#1769aa);color:white;padding:22px 16px;text-align:center}
+header h1{font-size:clamp(22px,4vw,32px);margin:0 0 5px}header p{margin:0;opacity:.92}
+.wrap{max-width:980px;margin:22px auto;padding:0 14px}
+.panel{background:white;border:1px solid #d8e5f2;border-radius:14px;padding:18px;box-shadow:0 5px 20px #173d6414;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label.field{display:block;font-weight:700;font-size:14px}input,select{width:100%;padding:12px;border:1px solid #bdcddd;border-radius:8px;margin-top:6px;font-size:16px;background:#fff}
+.note{background:#fff8df;border-left:4px solid #e4ad28;padding:10px 12px;border-radius:6px;font-size:14px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;color:#526579;font-weight:700}
+.qcard{padding:15px 0;border-bottom:1px solid #e7edf4}.qcard:last-child{border:0}
+.qtitle{font-weight:700;margin:0 0 10px}.opt{display:flex;gap:9px;align-items:flex-start;padding:7px 9px;margin:4px 0;border-radius:7px;background:#f7faff;font-weight:400}
+.opt input{width:auto;margin:4px 0 0;accent-color:#1769aa;transform:scale(1.12)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer}
+.primary{background:#1769aa;color:white}.secondary{background:#e8f1fa;color:#123b68}
+#result{display:none}.score{font-size:24px;font-weight:800;color:#13744e}.correct{background:#e8f7ef}.wrong{background:#fff0f0}
+footer{text-align:center;color:#617386;padding:20px;font-size:13px}
+@media print{header,.actions,.note{display:none}body{background:white}.panel{box-shadow:none;break-inside:avoid}}
+</style></head>
+<body>
+<header><h1>পালস নার্সিং কোচিং</h1><p>Basic Science — Diploma & BSc Nursing Model Test</p></header>
+<div class="wrap">
+<section class="panel">
+<h2 style="margin-top:0">শিক্ষার্থীর তথ্য</h2>
+<div class="grid">
+<label class="field">শিক্ষার্থীর নাম<input id="studentName" placeholder="আপনার পূর্ণ নাম লিখুন" required></label>
+<label class="field">মোবাইল নম্বর<input id="mobile" inputmode="numeric" placeholder="01XXXXXXXXX" maxlength="11" required></label>
+<label class="field">কোর্স/পরীক্ষার্থী<select id="course"><option value="">নির্বাচন করুন</option><option>Diploma in Nursing</option><option>BSc in Nursing</option></select></label>
+<label class="field">সময়<select id="duration"><option value="45">৪৫ মিনিট</option><option value="60">৬০ মিনিট</option><option value="30">৩০ মিনিট</option></select></label>
+</div>
+<p class="note">প্রশ্নগুলো আপলোড করা বইয়ের ছবিতে স্পষ্টভাবে পড়া যায় এমন অংশ থেকে সাজানো হয়েছে। যেসব প্রশ্ন/অপশন ছবিতে কাটা বা অস্পষ্ট, সেগুলো রাখা হয়নি। কয়েকটি প্রশ্নে একাধিক সঠিক উত্তর থাকতে পারে—প্রযোজ্য সবগুলো নির্বাচন করুন।</p>
+</section>
+<section class="panel">
+<div class="meta"><span>মোট প্রশ্ন: <b id="total"></b></span><span>সময় বাকি: <b id="timer">45:00</b></span><span>প্রতি প্রশ্ন: ১ নম্বর</span></div>
+<div id="questions"></div>
+<div class="actions"><button class="primary" onclick="submitTest()">পরীক্ষা জমা দিন</button><button class="secondary" onclick="resetTest()">আবার শুরু করুন</button></div>
+</section>
+<section class="panel" id="result"><h2>পরীক্ষার ফলাফল</h2><p id="studentInfo"></p><p class="score" id="score"></p><p id="details"></p><div class="actions"><button class="secondary" onclick="window.print()">ফলাফল প্রিন্ট করুন</button></div></section>
+</div>
+<footer>© Pulse Nursing Coaching | Practice Model Test</footer>
+<script>
+const data=[{"n": 1, "q": "Solid matter has—", "o": ["Fixed shape & volume", "Shape of the container", "Fixed volume but no fixed shape", "Particles are far apart from each other", "Weight & occupy the space"], "a": [0]}, {"n": 2, "q": "The hazards of X-ray radiation—", "o": ["Fracture", "Blindness", "Skin burn", "Loss of hair", "Oedema"], "a": [2, 3]}, {"n": 3, "q": "Properties of oxygen are—", "o": ["Colourless", "No defined shape", "Odourless", "Liquefied at low temperature", "Tasteless"], "a": [0, 1, 4]}, {"n": 4, "q": "Theory of modern biology—", "o": ["Grand theory", "Cognitive theory", "Personality theory", "The cell theory", "Gene theory"], "a": [3, 4]}, {"n": 5, "q": "Electrogram indication are—", "o": ["Chest pain", "Tingling", "Paralysis", "During pregnancy", "Muscle pain"], "a": [0, 1, 2, 3, 4]}, {"n": 6, "q": "Common form of matter—", "o": ["Solid", "Liquid", "Gas", "Dynamite", "Gravity"], "a": [0, 1, 2]}, {"n": 7, "q": "Noble gases are—", "o": ["Oxygen", "Helium", "Xenon", "Radon", "Ammonia"], "a": [1, 2, 3]}, {"n": 8, "q": "Types of X-ray are—", "o": ["Mammography", "CT scan", "EEG", "Fluoroscopy", "ECG"], "a": [0, 1, 3]}, {"n": 9, "q": "Symptoms of radiation are—", "o": ["Vomiting", "Diarrhoea", "Headache", "Weak heart beat", "Loss of RBC"], "a": [0, 1, 2]}, {"n": 10, "q": "Electrolyte range—", "o": ["Na⁺: 135–146 mmol/L", "Na⁺: 125–136 mmol/L", "Cl⁻: 95–106 mmol/L", "H⁺: 40 mmol/L", "Ca²⁺: 22 mmol/L"], "a": [0, 2]}, {"n": 11, "q": "First are stored in the following parts of the body—", "o": ["Skin", "Hands", "Muscles", "Legs", "Heart"], "a": [0]}, {"n": 12, "q": "Characteristics of prokaryotic cell are—", "o": ["Mitochondria", "Ribosome", "Amitosis", "Mitosis", "No real nucleus"], "a": [1, 2, 4]}, {"n": 13, "q": "Carnivores are—", "o": ["Dog", "Cow", "Lion", "Tiger", "Horse"], "a": [2, 3]}, {"n": 14, "q": "Essential amino acids are—", "o": ["Serine", "Leucine", "Glycine", "Lysine", "Threonine"], "a": [1, 3, 4]}, {"n": 15, "q": "The main branches of biology—", "o": ["Physics", "Botany", "Chemistry", "Zoology", "Sociology"], "a": [1, 3]}, {"n": 16, "q": "Factors responsible for growth & development—", "o": ["Genetic factors", "Political factors", "Nutritional factors", "Socio-economic factors"], "a": [0, 2, 3]}, {"n": 17, "q": "The word biology comes from—", "o": ["Latin word", "Greek word", "Italian word", "Bengali word"], "a": [1]}, {"n": 18, "q": "Father of biology—", "o": ["Ibn Sina", "Al Biruni", "Carolus Linnaeus", "Aristotle"], "a": [3]}, {"n": 19, "q": "Example of negative feedback—", "o": ["Blood clotting", "LH surge", "Temperature", "Nerve signal"], "a": [2]}, {"n": 20, "q": "Electromagnetic waves are—", "o": ["ECG", "EEG", "X-ray", "Chemical reaction"], "a": [2]}, {"n": 21, "q": "Taste of acid are—", "o": ["Sour", "Bitter", "Soapy", "Sweat"], "a": [0]}, {"n": 22, "q": "Example of acids are—", "o": ["HCl", "NaCl", "CaCl₂", "Na₂SO₄"], "a": [0]}, {"n": 23, "q": "EM means—", "o": ["Electric magnet", "Electron model", "Electron microscopy", "Electric Management"], "a": [2]}, {"n": 24, "q": "Who are the fathers of modern chemistry?", "o": ["Galen", "Ibne Sina", "Al Biruni", "Antoine Lavoisier"], "a": [3]}, {"n": 25, "q": "Acid pH are—", "o": ["Less than 7", "Greater than 7", "14", "7"], "a": [1]}, {"n": 26, "q": "Urine pH level are—", "o": ["7", "6–7", "4.5–8.0", "3"], "a": [2]}, {"n": 27, "q": "Normal fasting blood glucose level is the—", "o": ["1.5–4 mmol/L", "4–6 mmol/L", "6–8 mmol/L", "3.5–6.1 mmol/L"], "a": [1]}, {"n": 28, "q": "Deficiency of iodine can cause—", "o": ["Goiter", "Kidney failure", "Enlarge heart", "Enlarge stomach"], "a": [0]}, {"n": 29, "q": "Who is called the father of biology?", "o": ["Ibn Sina", "Aristotle", "Al Nafis", "Gregor Johan"], "a": [1]}, {"n": 30, "q": "The process of heat transmission is—", "o": ["Sublimation", "Conduction", "Gravitation", "Radiation"], "a": [1]}, {"n": 31, "q": "Gene made up of—", "o": ["RNA", "DNA", "Glucose", "Fat"], "a": [1]}, {"n": 32, "q": "The liquid part of blood is called—", "o": ["Plasma", "WBC", "RBC", "Platelets"], "a": [0]}, {"n": 33, "q": "Structural component of hemoglobin is—", "o": ["Iron", "Zinc", "Chlorine", "Potassium"], "a": [0]}, {"n": 34, "q": "ECG full meaning—", "o": ["Electrode", "Electrocardiogram", "Echocardiogram", "Electrogram"], "a": [1]}, {"n": 35, "q": "Elements of gas are—", "o": ["Hydrogen", "Nitrogen", "Oxygen", "Silver", "Copper"], "a": [0, 1, 2]}, {"n": 36, "q": "Which factors are responsible for growth and development?", "o": ["Genetic factor", "Political factor", "Nutrition factor", "Socio factor", "Superstition"], "a": [0, 2, 3]}, {"n": 37, "q": "Essential amino acids are—", "o": ["Serine", "Leucine", "Glycine", "Lysine", "Threonine"], "a": [1, 3, 4]}, {"n": 38, "q": "Sites of DNA are—", "o": ["Chromosome", "Mitochondria", "Cordon", "RNA", "Acetic acid"], "a": [0, 1]}, {"n": 39, "q": "Phases of mitosis are—", "o": ["Prophase", "Metaphase", "Triphase", "Interphase", "Anaphase"], "a": [0, 1, 4]}, {"n": 40, "q": "Female reproductive organs are—", "o": ["Ovaries", "Labia majora", "Testes", "Vagina", "Scrotum"], "a": [0, 1, 3]}, {"n": 41, "q": "Types of chemical bonds are—", "o": ["Ionic", "Saltate", "Covalent", "Acidic", "Metallic"], "a": [0, 2, 4]}, {"n": 42, "q": "Properties of matter are—", "o": ["Occupies space", "Unoccupied space", "Has mass", "Weight loss", "In born"], "a": [0, 2]}, {"n": 43, "q": "Organic basic elements are—", "o": ["Hydrogen", "Nickel", "Carbon", "Fluorine", "Oxygen"], "a": [0, 2, 4]}, {"n": 44, "q": "Types of chemical bond are—", "o": ["Logic bond", "Chlorine bond", "Nitrogen bond", "Covalent bond", "Metallic"], "a": [3, 4]}, {"n": 45, "q": "Function of calcium are—", "o": ["Muscle contraction", "Blood coagulation", "Maintenance of osmotic pressure", "Formation of bones and teeth", "Synthesis of hemoglobin"], "a": [0, 3, 4]}, {"n": 46, "q": "What are the main branches of biology?", "o": ["Physics", "Botany", "Chemistry", "Zoology", "Sociology"], "a": [1, 3]}, {"n": 47, "q": "Essential trace elements are—", "o": ["Cobalt", "Copper", "Boron", "Vanadium", "Aluminium"], "a": [0, 1]}, {"n": 48, "q": "Urine analysis is important for the study of—", "o": ["UTI", "Cystitis", "Pyelonephritis", "Jaundice", "Renal failure"], "a": [0, 2, 3]}, {"n": 49, "q": "There are two right reactions—", "o": ["Zn + H₂SO₄ → ZnSO₄ + H₂", "NaOH + HCl → NaCl + H₂O", "NaCl + AgNO₃ → NaNO₃ + AgCl + H₂O", "CO₂ + H₂O → H₂CO₃ + O₂", "C + 2O₂ → CO₂ + O₂"], "a": [0, 1]}, {"n": 50, "q": "EEG may not be done for—", "o": ["Diagnosis of epilepsy", "Study sleep disorder", "Check heart beat", "Check back pain", "Check abdominal pain"], "a": [2, 3, 4]}];
+let seconds=45*60,clock=null,finished=false;
+const letters=['a','b','c','d','e'];
+document.getElementById('total').textContent=data.length;
+function render(){
+ const root=document.getElementById('questions');
+ root.innerHTML=data.map((q,i)=>`<div class="qcard" id="q${i}"><p class="qtitle">${i+1}. ${q.q}</p>${q.o.map((op,j)=>`<label class="opt"><input type="checkbox" name="q${i}" value="${j}"> <span>${letters[j]}) ${op}</span></label>`).join('')}</div>`).join('');
+}
+function startClock(){
+ if(clock)clearInterval(clock);
+ seconds=Number(document.getElementById('duration').value)*60;
+ updateClock();clock=setInterval(()=>{if(finished)return;seconds--;updateClock();if(seconds<=0)submitTest(true)},1000);
+}
+function updateClock(){document.getElementById('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function submitTest(auto=false){
+ if(finished)return;
+ const name=document.getElementById('studentName').value.trim(),mobile=document.getElementById('mobile').value.trim(),course=document.getElementById('course').value;
+ if(!auto&&(!name||!mobile||!course)){alert('নাম, মোবাইল নম্বর এবং কোর্স নির্বাচন করুন।');return}
+ if(!auto&&!confirm('আপনি কি পরীক্ষা জমা দিতে চান?'))return;
+ finished=true;clearInterval(clock);
+ let score=0,attempt=0;
+ data.forEach((q,i)=>{
+  const selected=[...document.querySelectorAll(`input[name="q${i}"]:checked`)].map(x=>Number(x.value));
+  if(selected.length)attempt++;
+  const right=selected.length===q.a.length&&selected.every(x=>q.a.includes(x));
+  if(right)score++;
+  document.querySelectorAll(`#q${i} .opt`).forEach((el,j)=>{
+   if(q.a.includes(j))el.classList.add('correct');
+   if(selected.includes(j)&&!q.a.includes(j))el.classList.add('wrong');
+   el.querySelector('input').disabled=true;
+  });
+ });
+ document.getElementById('studentInfo').textContent=`নাম: ${name||'—'} | মোবাইল: ${mobile||'—'} | কোর্স: ${course||'—'}`;
+ document.getElementById('score').textContent=`প্রাপ্ত নম্বর: ${score} / ${data.length}`;
+ document.getElementById('details').textContent=`উত্তর দিয়েছেন: ${attempt}টি | সঠিক: ${score}টি | ভুল/অসম্পূর্ণ: ${data.length-score}টি`+(auto?' | সময় শেষ হওয়ায় পরীক্ষা জমা হয়েছে।':'');
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function resetTest(){
+ if(!confirm('সব উত্তর মুছে আবার শুরু করবেন?'))return;
+ finished=false;render();document.getElementById('result').style.display='none';startClock();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('duration').addEventListener('change',()=>{if(!finished)startClock()});
+render();startClock();
+</script></body></html>
