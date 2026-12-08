@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Nursing Coaching | Basic Science Model Test</title>
+<style>
+:root{--navy:#123b70;--blue:#1769aa;--pale:#eaf4ff;--green:#16845b;--ink:#1d2939}
+*{box-sizing:border-box}
+body{margin:0;background:#eef4fa;color:var(--ink);font-family:"Noto Sans Bengali","SolaimanLipi",Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#103b70,#1769aa);color:#fff;padding:24px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(22px,4vw,30px)}
+header p{margin:6px 0 0;opacity:.94}
+.wrap{max-width:900px;margin:22px auto;padding:0 14px}
+.panel{background:#fff;border-radius:14px;padding:18px;box-shadow:0 5px 22px #173d6414;margin-bottom:18px}
+h2{color:var(--navy);margin:0 0 12px;font-size:20px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-weight:600;margin-bottom:5px}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
+.timerbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.timer{font-weight:700;color:#a12b2b;background:#fff0f0;padding:7px 12px;border-radius:8px}
+.q{border:1px solid #dbe5ef;border-radius:11px;padding:14px;margin:13px 0}
+.q h3{font-size:16px;margin:0 0 9px;color:#163c67}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:6px 8px;border-radius:7px;font-weight:400;cursor:pointer}
+.opt:hover{background:#f1f7fd}
+.opt input{width:auto;margin-top:5px;accent-color:#1769aa}
+.note{font-size:13px;color:#526174}
+button{border:0;border-radius:9px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:#1769aa;color:#fff}
+.secondary{background:#e8f1fb;color:#123b70}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#result{display:none}
+.score{font-size:25px;font-weight:800;color:#16845b}
+.correct{background:#eaf8ef;border-color:#9bd4ad}
+.wrong{background:#fff1f0;border-color:#e7a5a0}
+footer{text-align:center;color:#637083;padding:15px;font-size:13px}
+@media print{header{background:#fff;color:#000}.actions,.timer{display:none}.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>পালস নার্সিং কোচিং</h1>
+  <p>ডিপ্লোমা ও BSc Nursing | Basic Science Model Test</p>
+  <p>সময়: ৩০ মিনিট | মোট প্রশ্ন: ৩৫ | প্রতিটি প্রশ্ন: ১ নম্বর</p>
+</header>
+<main class="wrap">
+<section class="panel">
+  <h2>শিক্ষার্থীর তথ্য</h2>
+  <div class="formgrid">
+    <div><label for="student">শিক্ষার্থীর নাম</label><input id="student" type="text" placeholder="আপনার পূর্ণ নাম লিখুন" required></div>
+    <div><label for="mobile">মোবাইল নম্বর</label><input id="mobile" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required></div>
+    <div><label for="course">কোর্স</label><select id="course"><option value="">নির্বাচন করুন</option><option>Diploma in Nursing</option><option>BSc in Nursing</option></select></div>
+  </div>
+  <p class="note">নোট: এই পেজে দেওয়া তথ্য শুধু এই পরীক্ষার ফলাফলে দেখানো হবে; কোথাও স্বয়ংক্রিয়ভাবে পাঠানো বা সংরক্ষণ করা হবে না। যেসব প্রশ্ন ছবিতে স্পষ্টভাবে পড়া গেছে, সেগুলো থেকেই প্রশ্ন সাজানো হয়েছে।</p>
+</section>
+<section class="panel">
+  <div class="timerbar"><h2 style="margin:0">Basic Science MCQ</h2><div class="timer">সময় বাকি: <span id="time">30:00</span></div></div>
+  <p class="note">প্রতিটি প্রশ্নে একটি সঠিক উত্তর নির্বাচন করুন। সব প্রশ্ন নিচে ধারাবাহিকভাবে দেওয়া আছে।</p>
+  <form id="quiz"></form>
+  <div class="actions"><button class="primary" id="submit" type="button">পরীক্ষা জমা দিন</button><button class="secondary" type="button" onclick="window.print()">প্রিন্ট</button></div>
+</section>
+<section class="panel" id="result">
+  <h2>পরীক্ষার ফলাফল</h2>
+  <div class="score" id="score"></div>
+  <p id="studentResult"></p>
+  <div class="actions"><button class="secondary" onclick="location.reload()">আবার পরীক্ষা দিন</button></div>
+  <div id="review"></div>
+</section>
+</main>
+<footer>© Pulse Nursing Coaching | Practice Model Test</footer>
+<script>
+const questions = [
+{q:"The word biology comes from—",o:["Latin word","Greek word","Italian word","Bengali word"],a:1},
+{q:"Father of biology (as marked in the supplied page)—",o:["Ibn Sina","Al Biruni","Carolus Linnaeus","Aristotle"],a:3},
+{q:"Example of negative feedback—",o:["Blood clotting","LH surge","Temperature regulation","Nerve signal"],a:2},
+{q:"Which of the following is an electromagnetic wave?",o:["ECG","EEG","X-ray","Chemical reaction"],a:2},
+{q:"Taste of acid is—",o:["Sour","Bitter","Soapy","Sweat"],a:0},
+{q:"Example of an acid—",o:["HCl","NaCl","CaCl₂","Na₂SO₄"],a:0},
+{q:"EM means—",o:["Electric magnet","Electron model","Electron microscopy","Electric management"],a:2},
+{q:"Father of modern chemistry—",o:["Galen","Ibn Sina","Al Biruni","Antoine Lavoisier"],a:3},
+{q:"Acids generally have pH—",o:["Less than 7","Greater than 7","14","Exactly 7"],a:0},
+{q:"Normal urine pH range (as shown in the page)—",o:["7 only","6–7 only","4.5–8.0","3 only"],a:2},
+{q:"Normal fasting blood glucose level (as shown in the page)—",o:["1.5–4 mmol/L","4–6 mmol/L","6–8 mmol/L","8–10 mmol/L"],a:1},
+{q:"Deficiency of iodine can cause—",o:["Goiter","Kidney failure","Enlarged heart","Enlarged stomach"],a:0},
+{q:"Who is called the father of biology in this question set?",o:["Ibn Sina","Aristotle","Al Nafis","Gregor Johann"],a:1},
+{q:"The process of heat transmission through direct contact is—",o:["Sublimation","Conduction","Gravitation","Radiation"],a:1},
+{q:"A gene is made up of—",o:["RNA","DNA","Glucose","Fat"],a:1},
+{q:"The liquid part of blood is called—",o:["Plasma","WBC","RBC","Platelets"],a:0},
+{q:"Structural component of hemoglobin—",o:["Iron","Zinc","Chlorine","Potassium"],a:0},
+{q:"ECG stands for—",o:["Electrode","Electrocardiogram","Echocardiogram","Electrogram"],a:1},
+{q:"When pH is greater than 7, the solution is—",o:["Acidic","Alkaline","Neutral","Phosphorous"],a:1},
+{q:"Solid matter has—",o:["Fixed shape and volume","Shape of the container","Fixed volume but no fixed shape","Particles far apart"],a:0},
+{q:"Which are hazards associated with X-ray radiation?",o:["Fracture","Blindness","Skin burn","Loss of hair","Oedema"],a:[2,3]},
+{q:"Properties of oxygen include—",o:["Colourless","No defined shape","Odourless","Liquefied at low temperature","Tasteless"],a:[0,1,4]},
+{q:"Theory of modern biology includes—",o:["Grand theory","Cognitive theory","Personality theory","Cell theory","Gene theory"],a:[3,4]},
+{q:"Electrogram indications listed in the supplied page include—",o:["Chest pain","Tingling","Paralysis","During pregnancy","Muscle pain"],a:[0,1,2]},
+{q:"Common states of matter are—",o:["Solid","Liquid","Gas","Dynamite","Gravity"],a:[0,1,2]},
+{q:"Noble gases among these are—",o:["Oxygen","Helium","Xenon","Radon","Ammonia"],a:[1,2,3]},
+{q:"Types of X-ray procedures include—",o:["Mammography","CT scan","EEG","Fluoroscopy","ECG"],a:[0,1,3]},
+{q:"Carnivores among these are—",o:["Dog","Cow","Lion","Tiger","Horse"],a:[0,2,3]},
+{q:"Essential amino acids among these are—",o:["Serine","Leucine","Glycine","Lysine","Threonine"],a:[1,3,4]},
+{q:"Which are female reproductive organs/parts listed in the page?",o:["Ovaries","Labia majora","Testes","Vagina","Scrotum"],a:[0,1,3]},
+{q:"Types of chemical bonds include—",o:["Ionic","Saltate","Covalent","Acidic","Metallic"],a:[0,2,4]},
+{q:"Properties of matter include—",o:["Occupies space","Unoccupied space","Has mass","Weight loss","Inborn"],a:[0,2]},
+{q:"Organic basic elements include—",o:["Hydrogen","Nickel","Carbon","Fluorine","Oxygen"],a:[0,2,4]},
+{q:"Types of chemical bond include—",o:["Logic bond","Chlorine bond","Nitrogen bond","Covalent bond","Metallic"],a:[3,4]},
+{q:"Functions of calcium include—",o:["Muscle contraction","Blood coagulation","Maintenance of osmotic pressure","Formation of bones and teeth","Synthesis of hemoglobin"],a:[0,1,3]}
+];
+const form=document.getElementById('quiz');
+questions.forEach((q,i)=>{
+ const multi=Array.isArray(q.a);
+ const box=document.createElement('div'); box.className='q'; box.id='q'+i;
+ const h=document.createElement('h3'); h.textContent=(i+1)+'. '+q.q+(multi?' (একাধিক উত্তর)':''); box.appendChild(h);
+ q.o.forEach((option,j)=>{
+  const label=document.createElement('label'); label.className='opt';
+  const input=document.createElement('input'); input.type=multi?'checkbox':'radio'; input.name='q'+i; input.value=j;
+  label.appendChild(input); const span=document.createElement('span'); span.textContent=String.fromCharCode(65+j)+') '+option; label.appendChild(span); box.appendChild(label);
+ });
+ form.appendChild(box);
+});
+let remaining=30*60, finished=false;
+const timeEl=document.getElementById('time');
+const clock=setInterval(()=>{
+ if(finished)return;
+ remaining--;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');
+ timeEl.textContent=m+':'+s;
+ if(remaining<=0){clearInterval(clock); submitQuiz();}
+},1000);
+function selected(i){return [...document.querySelectorAll('input[name="q'+i+'"]:checked')].map(x=>Number(x.value)).sort((a,b)=>a-b)}
+function submitQuiz(){
+ if(finished)return;
+ const name=document.getElementById('student').value.trim(), mobile=document.getElementById('mobile').value.trim(), course=document.getElementById('course').value;
+ if(!name||!/^01[0-9]{9}$/.test(mobile)||!course){
+  alert('নাম, সঠিক ১১ সংখ্যার মোবাইল নম্বর এবং কোর্স নির্বাচন করুন।');
+  return;
+ }
+ finished=true;clearInterval(clock);
+ let score=0;const review=document.getElementById('review');review.innerHTML='<h3>উত্তর পর্যালোচনা</h3>';
+ questions.forEach((q,i)=>{
+  const got=selected(i),ans=(Array.isArray(q.a)?q.a:[q.a]).slice().sort((a,b)=>a-b);
+  const ok=got.length===ans.length&&got.every((v,k)=>v===ans[k]); if(ok)score++;
+  const div=document.createElement('div');div.className='q '+(ok?'correct':'wrong');
+  const correctText=ans.map(v=>String.fromCharCode(65+v)+') '+q.o[v]).join('; ');
+  div.textContent=(i+1)+'. '+(ok?'সঠিক':'ভুল/উত্তর দেওয়া হয়নি')+' — সঠিক উত্তর: '+correctText;
+  review.appendChild(div);
+ });
+ document.getElementById('score').textContent='প্রাপ্ত নম্বর: '+score+' / '+questions.length+' ('+Math.round(score/questions.length*100)+'%)';
+ document.getElementById('studentResult').textContent='নাম: '+name+' | মোবাইল: '+mobile+' | কোর্স: '+course;
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+ document.getElementById('submit').disabled=true;
+}
+document.getElementById('submit').addEventListener('click',submitQuiz);
+</script>
+</body>
+</html>
