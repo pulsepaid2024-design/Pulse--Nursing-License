@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Behavioral Science | Nursing License Model Test</title>
+<style>
+:root{--navy:#092b50;--blue:#1264a3;--pale:#edf5fc;--ink:#183047;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box} body{margin:0;background:#f2f5f9;color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#082849,#1264a3);color:white;padding:24px 16px;text-align:center}
+header h1{font-size:clamp(21px,4vw,30px);margin:0 0 5px} header p{margin:4px 0}
+.wrap{max-width:900px;margin:18px auto;padding:0 12px}
+.panel{background:white;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #102a4412}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
+.meta div{background:#ffffff1c;border:1px solid #ffffff38;border-radius:9px;padding:8px;font-size:14px}
+input[type=text],input[type=tel]{width:100%;padding:12px;border:1px solid #cbd5df;border-radius:8px;font-size:16px;margin-top:5px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.section-title{background:var(--pale);border-left:5px solid var(--blue);padding:10px 13px;border-radius:7px;color:var(--navy);font-weight:bold;margin:20px 0 12px}
+.q{border:1px solid #e0e7ef;border-radius:11px;padding:15px;margin:12px 0}
+.q h3{font-size:16px;margin:0 0 11px}.q small{color:#587086;font-weight:normal}
+.opt{display:block;padding:7px 9px;margin:5px 0;border-radius:7px;background:#f8fafc;cursor:pointer}
+.opt:hover{background:#edf5fc}.opt input{margin-right:8px;transform:scale(1.08)}
+button{border:0;border-radius:9px;padding:13px 20px;font-size:16px;font-weight:bold;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e8eef5;color:#183047}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.timer{position:sticky;top:0;z-index:5;background:#fff;border:1px solid #d8e1ea;border-radius:10px;padding:10px;text-align:center;font-weight:bold;color:var(--red);box-shadow:0 2px 8px #00000010}
+#result{display:none}.score{font-size:28px;font-weight:bold;color:var(--green)}
+.review{padding:12px;border-bottom:1px solid #e5ebf1}.correct{color:var(--green)}.wrong{color:var(--red)}
+footer{text-align:center;color:#637589;padding:18px;font-size:13px}
+@media(max-width:600px){.meta{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}.panel{padding:14px}.q{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>BEHAVIORAL SCIENCE</h1>
+<p>NURSING LICENSE MODEL TEST</p>
+<p>বিষয়: Behavioral Science</p>
+<div class="meta">
+<div>পূর্ণমান: <b>৫০</b></div><div>সময়: <b>৬০ মিনিট</b></div>
+<div>MCQ: <b>২৫</b></div><div>BCQ: <b>২৫</b></div>
+</div>
+</header>
+<main class="wrap">
+<section class="panel" id="instructions">
+<h2 style="margin-top:0">পরীক্ষার্থীর তথ্য</h2>
+<div class="fields">
+<label>শিক্ষার্থীর নাম<input id="student" type="text" placeholder="আপনার নাম লিখুন"></label>
+<label>মোবাইল নম্বর<input id="mobile" type="tel" placeholder="মোবাইল নম্বর"></label>
+</div>
+<p><b>নির্দেশনা:</b> প্রতিটি প্রশ্নের মান ১। MCQ-তে একটি সঠিক উত্তর নির্বাচন করতে হবে। BCQ-তে একাধিক সঠিক উত্তর থাকতে পারে—সব সঠিক অপশন নির্বাচন করতে হবে। BCQ-তে পূর্ণ নম্বর পেতে সঠিক অপশনগুলোই নির্বাচন করতে হবে; ভুল বা অতিরিক্ত অপশন নির্বাচন করলে ওই প্রশ্নে নম্বর পাওয়া যাবে না।</p>
+<p>এটি অনুশীলনের জন্য প্রস্তুতকৃত মডেল টেস্ট; এটি BNMC-এর প্রকাশিত প্রশ্নপত্র বা নির্দিষ্ট অফিসিয়াল ৫০ নম্বরের মানবণ্টন নয়।</p>
+<div class="actions"><button class="primary" onclick="startExam()">পরীক্ষা শুরু করুন</button></div>
+</section>
+<div id="exam" style="display:none">
+<div class="timer">সময় বাকি: <span id="clock">60:00</span></div>
+<form id="testForm">
+<div class="section-title">পর্ব A — MCQ (২৫ × ১ = ২৫)</div>
+<div id="mcq"></div>
+<div class="section-title">পর্ব B — BCQ / Multiple Response (২৫ × ১ = ২৫)</div>
+<div id="bcq"></div>
+<div class="actions"><button type="button" class="primary" onclick="submitExam()">পরীক্ষা জমা দিন</button></div>
+</form>
+</div>
+<section class="panel" id="result">
+<h2>পরীক্ষার ফলাফল</h2>
+<div class="score" id="score"></div>
+<p id="details"></p>
+<div class="actions"><button class="secondary" onclick="showReview()">সঠিক উত্তর ও ব্যাখ্যা দেখুন</button><button class="primary" onclick="location.reload()">আবার পরীক্ষা দিন</button></div>
+<div id="review" style="display:none"></div>
+</section>
+</main>
+<footer>Pulse Nursing Coaching | Behavioral Science Practice Test</footer>
+<script>
+const mcqs = [
+["Psychology মূলত কোন বিষয়টি নিয়ে আলোচনা করে?",["মানুষের আচরণ ও মানসিক প্রক্রিয়া","শুধু শারীরিক গঠন","শুধু রোগের চিকিৎসা","শুধু সামাজিক প্রতিষ্ঠান"],0,"Psychology মানুষের আচরণ, চিন্তা, অনুভূতি ও মানসিক প্রক্রিয়া নিয়ে বিজ্ঞানসম্মত আলোচনা করে।"],
+["'Father of Psychology' হিসেবে কাকে অভিহিত করা হয়?",["Sigmund Freud","Wilhelm Wundt","Ivan Pavlov","John Watson"],1,"Wilhelm Wundt ১৮৭৯ সালে Leipzig-এ প্রথম মনোবিজ্ঞান গবেষণাগার প্রতিষ্ঠা করেন।"],
+["Maslow-এর চাহিদার স্তরবিন্যাসে সর্বনিম্ন স্তর কোনটি?",["Self-actualization","Esteem needs","Physiological needs","Belongingness"],2,"খাদ্য, পানি, ঘুম ও শ্বাস-প্রশ্বাসের মতো শারীরবৃত্তীয় চাহিদা ভিত্তি স্তর।"],
+["Classical conditioning-এর সঙ্গে কার নাম জড়িত?",["B. F. Skinner","Ivan Pavlov","Albert Bandura","Jean Piaget"],1,"Pavlov কুকুরের salivation নিয়ে পরীক্ষার মাধ্যমে classical conditioning ব্যাখ্যা করেন।"],
+["Operant conditioning-এর প্রধান প্রবক্তা কে?",["B. F. Skinner","Sigmund Freud","Carl Rogers","Kohlberg"],0,"Skinner reinforcement ও punishment-এর মাধ্যমে আচরণ শেখার ব্যাখ্যা দেন।"],
+["ব্যক্তিত্বের কোন অংশটি Freud-এর মতে বাস্তবতার নীতি অনুসরণ করে?",["Id","Ego","Superego","Libido"],1,"Ego বাস্তবতার নীতি অনুসরণ করে Id-এর চাহিদা ও বাস্তবতার মধ্যে সমন্বয় করে।"],
+["Empathy বলতে কী বোঝায়?",["অন্যকে দোষারোপ করা","অন্যের অনুভূতি বুঝে উপলব্ধি করা","নিজের মত চাপিয়ে দেওয়া","আবেগ গোপন করা"],1,"Empathy হলো অন্যের দৃষ্টিকোণ থেকে তার অনুভূতি ও অভিজ্ঞতা বোঝার ক্ষমতা।"],
+["মানসিক চাপ মোকাবিলার ইতিবাচক কৌশল কোনটি?",["সমস্যা অস্বীকার করা","মাদক গ্রহণ","সমস্যা সমাধান ও সহায়তা চাওয়া","সবার থেকে বিচ্ছিন্ন হওয়া"],2,"সমস্যা সমাধান, সামাজিক সহায়তা ও স্বাস্থ্যকর coping কৌশল মানসিক চাপ কমাতে সাহায্য করে।"],
+["সামাজিকীকরণ (Socialization) হলো—",["সমাজের নিয়ম ও মূল্যবোধ শেখার প্রক্রিয়া","শুধু অর্থ উপার্জন","শুধু শারীরিক বৃদ্ধি","রোগ নির্ণয়ের পদ্ধতি"],0,"সামাজিকীকরণের মাধ্যমে ব্যক্তি সমাজের ভাষা, নিয়ম, মূল্যবোধ ও ভূমিকা শেখে।"],
+["Primary group-এর উদাহরণ কোনটি?",["বৃহৎ রাজনৈতিক দল","পরিবার","রাষ্ট্র","বাণিজ্যিক প্রতিষ্ঠান"],1,"পরিবার ঘনিষ্ঠ, মুখোমুখি ও দীর্ঘস্থায়ী সম্পর্কের একটি প্রাথমিক গোষ্ঠী।"],
+["যোগাযোগের ক্ষেত্রে feedback-এর কাজ কী?",["বার্তা বন্ধ করা","বার্তা বোঝা হয়েছে কি না তা জানানো","শব্দের গতি বাড়ানো","যোগাযোগের বাধা তৈরি করা"],1,"Feedback প্রেরককে জানায় গ্রাহক বার্তাটি কীভাবে বুঝেছেন।"],
+["Non-verbal communication-এর উদাহরণ কোনটি?",["চিঠি লেখা","মুখের অভিব্যক্তি","ই-মেইল","রিপোর্ট লেখা"],1,"মুখভঙ্গি, অঙ্গভঙ্গি, চোখের দৃষ্টি ও দেহভঙ্গি non-verbal communication।"],
+["Learning বলতে বোঝায়—",["অভিজ্ঞতার ফলে আচরণ বা জ্ঞানে তুলনামূলক স্থায়ী পরিবর্তন","শুধু বয়স বৃদ্ধি","শুধু ঘুম","শুধু বংশগত বৈশিষ্ট্য"],0,"শেখা অভিজ্ঞতা বা অনুশীলনের ফলে জ্ঞান, দক্ষতা বা আচরণে তুলনামূলক স্থায়ী পরিবর্তন আনে।"],
+["Motivation-এর প্রধান কাজ কোনটি?",["আচরণকে লক্ষ্যাভিমুখী করা","স্মৃতি মুছে ফেলা","শারীরিক উচ্চতা বাড়ানো","ইন্দ্রিয় বন্ধ করা"],0,"Motivation আচরণ শুরু, পরিচালনা ও বজায় রাখতে ভূমিকা রাখে।"],
+["কোনটি আবেগের (Emotion) উদাহরণ?",["ভয়","রক্তচাপ মাপা","হাঁটার দূরত্ব","উচ্চতা"],0,"ভয় একটি আবেগ; এর সঙ্গে শারীরিক ও আচরণগত প্রতিক্রিয়াও যুক্ত হতে পারে।"],
+["Adolescence সাধারণত কোন পরিবর্তনের সময়?",["শুধু বার্ধক্য","শৈশব থেকে প্রাপ্তবয়স্কতায় উত্তরণের সময়","শুধু নবজাতক পর্যায়","শুধু কর্মজীবন"],1,"কৈশোরে শারীরিক, জ্ঞানীয়, আবেগীয় ও সামাজিক পরিবর্তন ঘটে।"],
+["Stereotype বলতে কী বোঝায়?",["ব্যক্তির স্বতন্ত্র মূল্যায়ন","কোনো গোষ্ঠী সম্পর্কে অতিসরলীকৃত সাধারণ ধারণা","সহানুভূতি","ব্যক্তিগত গোপনীয়তা"],1,"Stereotype হলো কোনো গোষ্ঠীর সদস্যদের সম্পর্কে অতিসাধারণীকৃত ধারণা।"],
+["Prejudice হলো—",["প্রমাণভিত্তিক নিরপেক্ষ বিচার","আগাম/পক্ষপাতমূলক মনোভাব","শেখার পদ্ধতি","স্মৃতির ধরন"],1,"Prejudice হলো পর্যাপ্ত তথ্য ছাড়াই কোনো ব্যক্তি বা গোষ্ঠী সম্পর্কে পূর্বধারণামূলক মনোভাব।"],
+["মানসিক স্বাস্থ্যের একটি গুরুত্বপূর্ণ বৈশিষ্ট্য কোনটি?",["বাস্তবতা থেকে সম্পূর্ণ বিচ্ছিন্নতা","চাপ সামলে দৈনন্দিন কাজ করতে পারা","কোনো আবেগ না থাকা","সবসময় আনন্দিত থাকা"],1,"মানসিক সুস্থতায় আবেগ নিয়ন্ত্রণ, সম্পর্ক বজায় রাখা ও দৈনন্দিন দায়িত্ব পালন অন্তর্ভুক্ত।"],
+["Therapeutic communication-এর উপযুক্ত উদাহরণ কোনটি?",["রোগীর কথা মনোযোগ দিয়ে শোনা","রোগীকে থামিয়ে দেওয়া","বিচার করা","মিথ্যা আশ্বাস দেওয়া"],0,"Active listening রোগীকে নিরাপদে অনুভূতি প্রকাশে সহায়তা করে।"],
+["Defense mechanism হিসেবে denial কী?",["বাস্তবতা অস্বীকার করা","সমস্যা বিশ্লেষণ করা","সহায়তা চাওয়া","স্মৃতি অনুশীলন"],0,"Denial হলো অস্বস্তিকর বাস্তবতা বা অনুভূতি স্বীকার করতে অস্বীকৃতি।"],
+["সমাজে সংস্কৃতি (Culture) বলতে কী বোঝায়?",["শুধু পোশাক","শেখা বিশ্বাস, মূল্যবোধ, রীতি ও আচরণের সমষ্টি","শুধু ভাষা","শুধু খাদ্যাভ্যাস"],1,"Culture একটি সমাজের শেখা ও ভাগাভাগি করা বিশ্বাস, মূল্যবোধ, রীতি ও আচরণকে অন্তর্ভুক্ত করে।"],
+["Role conflict কখন ঘটে?",["একটি ভূমিকার প্রত্যাশা পূরণে বাধা নেই","দুই বা ততোধিক ভূমিকার প্রত্যাশা পরস্পর বিরোধী হলে","কোনো সামাজিক ভূমিকা না থাকলে","শুধু অবসর সময়ে"],1,"Role conflict-এ একাধিক সামাজিক ভূমিকার চাহিদা পরস্পরের সঙ্গে সংঘর্ষে আসে।"],
+["বুদ্ধিমত্তা (Intelligence) সবচেয়ে ভালোভাবে কী বোঝায়?",["শুধু মুখস্থ করার ক্ষমতা","শেখা, যুক্তি, সমস্যা সমাধান ও নতুন পরিস্থিতিতে মানিয়ে নেওয়ার সামর্থ্য","শুধু দ্রুত কথা বলা","শুধু শারীরিক শক্তি"],1,"Intelligence-এ শেখা, যুক্তি, সমস্যা সমাধান ও অভিযোজনের বিভিন্ন সক্ষমতা থাকে।"],
+["একজন নার্স রোগীর সাংস্কৃতিক বিশ্বাসকে সম্মান করলে কোন নীতি প্রতিফলিত হয়?",["Cultural sensitivity","Stereotyping","Discrimination","Punishment"],0,"Cultural sensitivity রোগীর সাংস্কৃতিক বিশ্বাস ও পছন্দকে সম্মান করে সেবা দিতে সাহায্য করে।"]
+];
+const bcqs = [
+["Maslow-এর hierarchy of needs-এর স্তরগুলো কোনগুলো?",["Physiological needs","Safety needs","Love and belongingness","Esteem needs","Self-actualization"],[0,1,2,3,4],"Maslow-এর প্রচলিত মডেলে এই পাঁচটি স্তর অন্তর্ভুক্ত।"],
+["কার্যকর যোগাযোগের বৈশিষ্ট্য কোনগুলো?",["স্পষ্ট ভাষা","মনোযোগ দিয়ে শোনা","উপযুক্ত feedback","রোগীকে বিচার করা","গোপনীয়তা রক্ষা"],[0,1,2,4],"স্পষ্টতা, সক্রিয় শ্রবণ, feedback ও গোপনীয়তা কার্যকর যোগাযোগের অংশ।"],
+["নিচের কোনগুলো non-verbal communication?",["Eye contact","Facial expression","Gesture","Posture","Written report"],[0,1,2,3],"চোখের দৃষ্টি, মুখভঙ্গি, অঙ্গভঙ্গি ও দেহভঙ্গি non-verbal সংকেত।"],
+["স্বাস্থ্যকর coping strategy কোনগুলো?",["Deep breathing","Seeking social support","Regular exercise","Substance misuse","Problem-solving"],[0,1,2,4],"শ্বাস-প্রশ্বাসের ব্যায়াম, সহায়তা, ব্যায়াম ও সমস্যা সমাধান স্বাস্থ্যকর কৌশল।"],
+["Freud-এর personality structure-এর উপাদান কোনগুলো?",["Id","Ego","Superego","Cerebellum","Thalamus"],[0,1,2],"Freud-এর মডেলে Id, Ego ও Superego—এই তিনটি উপাদান রয়েছে।"],
+["Learning-এর ধরন বা পদ্ধতি কোনগুলো?",["Classical conditioning","Operant conditioning","Observational learning","Trial and error","Blood grouping"],[0,1,2,3],"Conditioning, পর্যবেক্ষণ ও trial-and-error শেখার পরিচিত পদ্ধতি।"],
+["Socialization-এর প্রধান মাধ্যম কোনগুলো?",["Family","School","Peer group","Mass media","Weather"],[0,1,2,3],"পরিবার, বিদ্যালয়, সমবয়সী গোষ্ঠী ও গণমাধ্যম সামাজিকীকরণে ভূমিকা রাখে।"],
+["একজন নার্সের therapeutic communication দক্ষতার মধ্যে পড়ে কোনগুলো?",["Active listening","Open-ended question","Empathy","False reassurance","Respectful silence"],[0,1,2,4],"মনোযোগ দিয়ে শোনা, উন্মুক্ত প্রশ্ন, সহমর্মিতা ও উপযুক্ত নীরবতা সহায়ক।"],
+["Emotion-এর শারীরিক প্রতিক্রিয়া কোনগুলো হতে পারে?",["Increased heart rate","Sweating","Muscle tension","Change in breathing","Change in blood group"],[0,1,2,3],"আবেগের সঙ্গে হৃদস্পন্দন, ঘাম, পেশির টান ও শ্বাসের পরিবর্তন হতে পারে।"],
+["মানসিক সুস্থতা বজায় রাখতে সহায়ক কোনগুলো?",["Adequate sleep","Balanced diet","Regular physical activity","Healthy relationships","Social isolation"],[0,1,2,3],"ঘুম, পুষ্টি, শারীরিক সক্রিয়তা ও সুস্থ সম্পর্ক মানসিক সুস্থতায় সহায়ক।"],
+["Prejudice ও discrimination কমাতে কোনগুলো কার্যকর?",["Education","Positive intergroup contact","Equal opportunity","Stereotyping","Respect for diversity"],[0,1,2,4],"শিক্ষা, ইতিবাচক যোগাযোগ, সমান সুযোগ ও বৈচিত্র্যের প্রতি সম্মান পক্ষপাত কমাতে সাহায্য করে।"],
+["Culture-এর উপাদান কোনগুলো?",["Beliefs","Values","Customs","Language","Blood pressure"],[0,1,2,3],"বিশ্বাস, মূল্যবোধ, রীতি ও ভাষা সংস্কৃতির উপাদান।"],
+["Motivation-এর সঙ্গে সম্পর্কিত ধারণা কোনগুলো?",["Needs","Goals","Incentives","Drive","Reflex arc only"],[0,1,2,3],"চাহিদা, লক্ষ্য, প্রণোদনা ও drive প্রেরণার সঙ্গে সম্পর্কিত।"],
+["Stress-এর সম্ভাব্য লক্ষণ কোনগুলো?",["Irritability","Sleep disturbance","Difficulty concentrating","Muscle tension","Improved vision"],[0,1,2,3],"খিটখিটে ভাব, ঘুমের সমস্যা, মনোযোগের অসুবিধা ও পেশির টান চাপের লক্ষণ হতে পারে।"],
+["নার্সিং সেবায় patient-centered approach-এর বৈশিষ্ট্য কোনগুলো?",["Respect patient preferences","Shared decision-making","Individualized care","Ignoring patient values","Respect for dignity"],[0,1,2,4],"রোগীর পছন্দ, অংশগ্রহণ, ব্যক্তিকেন্দ্রিক সেবা ও মর্যাদা রক্ষা গুরুত্বপূর্ণ।"],
+["Defense mechanism-এর উদাহরণ কোনগুলো?",["Denial","Projection","Rationalization","Displacement","Photosynthesis"],[0,1,2,3],"Denial, projection, rationalization ও displacement পরিচিত defense mechanism।"],
+["পরিবারের সামাজিক ভূমিকা কোনগুলো?",["Socialization of children","Emotional support","Care of members","Transmission of values","Production of oxygen"],[0,1,2,3],"পরিবার সামাজিকীকরণ, আবেগীয় সহায়তা, যত্ন ও মূল্যবোধের বিকাশে ভূমিকা রাখে।"],
+["একজন নার্সের professional behavior-এর অংশ কোনগুলো?",["Confidentiality","Respect","Non-judgmental attitude","Empathy","Sharing patient details publicly"],[0,1,2,3],"গোপনীয়তা, সম্মান, নিরপেক্ষ মনোভাব ও সহমর্মিতা পেশাগত আচরণের অংশ।"],
+["Adolescence-এ কোন ধরনের পরিবর্তন দেখা যায়?",["Physical changes","Emotional changes","Cognitive development","Peer influence","No developmental change"],[0,1,2,3],"কৈশোরে শারীরিক, আবেগীয়, জ্ঞানীয় পরিবর্তন ও সমবয়সীদের প্রভাব দেখা যায়।"],
+["Group dynamics-এর উপাদান কোনগুলো?",["Leadership","Roles","Norms","Communication","Blood glucose"],[0,1,2,3],"দলের নেতৃত্ব, ভূমিকা, নিয়ম ও যোগাযোগ group dynamics-এর অংশ।"],
+["Memory-এর মৌলিক প্রক্রিয়া কোনগুলো?",["Encoding","Storage","Retrieval","Digestion","Filtration"],[0,1,2],"স্মৃতির প্রধান প্রক্রিয়া হলো encoding, storage ও retrieval।"],
+["Perception-কে প্রভাবিত করতে পারে কোনগুলো?",["Past experience","Attention","Motivation","Culture","Only blood group"],[0,1,2,3],"অভিজ্ঞতা, মনোযোগ, প্রেরণা ও সংস্কৃতি উপলব্ধিকে প্রভাবিত করতে পারে।"],
+["কোনগুলো positive reinforcement-এর উদাহরণ?",["ভালো কাজের জন্য প্রশংসা","সাফল্যের পর পুরস্কার","উপযুক্ত আচরণের স্বীকৃতি","ভালো আচরণের পর উৎসাহ দেওয়া","ভালো কাজের জন্য অপমান"],[0,1,2,3],"আচরণের পর ইতিবাচক উদ্দীপক যোগ করে আচরণ বাড়ানোকে positive reinforcement বলে।"],
+["রোগীর ব্যক্তিগত তথ্যের গোপনীয়তা রক্ষায় কোনগুলো করা উচিত?",["শুধু অনুমোদিত ব্যক্তির সঙ্গে প্রয়োজনীয় তথ্য ভাগ করা","রেকর্ড নিরাপদ রাখা","সামাজিক মাধ্যমে রোগীর পরিচয় প্রকাশ না করা","শিক্ষামূলক আলোচনায় পরিচয় গোপন রাখা","বন্ধুদের কাছে রোগীর তথ্য বলা"],[0,1,2,3],"তথ্য কেবল বৈধ ও প্রয়োজনীয় ক্ষেত্রে শেয়ার করতে হবে এবং পরিচয় সুরক্ষিত রাখতে হবে।"],
+["সুস্থ interpersonal relationship-এর বৈশিষ্ট্য কোনগুলো?",["Mutual respect","Trust","Effective communication","Boundaries","Coercion"],[0,1,2,3],"পারস্পরিক সম্মান, আস্থা, যোগাযোগ ও স্বাস্থ্যকর সীমারেখা সুস্থ সম্পর্ক গড়ে।"]
+];
+
+let seconds=3600, interval=null, started=false, finished=false;
+function renderQuestions(arr,id,type){
+ const host=document.getElementById(id);
+ arr.forEach((q,i)=>{
+  const n=i+1, name=type+n;
+  const div=document.createElement('div');div.className='q';div.id='q-'+name;
+  let s='<h3>'+n+'. '+q[0]+' <small>(১ নম্বর)</small></h3>';
+  q[1].forEach((op,j)=>{
+   const inputType=type==='m'?'radio':'checkbox';
+   s+='<label class="opt"><input type="'+inputType+'" name="'+name+'" value="'+j+'"> '+String.fromCharCode(65+j)+'. '+op+'</label>';
+  });
+  div.innerHTML=s;host.appendChild(div);
+ });
+}
+renderQuestions(mcqs,'mcq','m');renderQuestions(bcqs,'bcq','b');
+function startExam(){
+ const nm=document.getElementById('student').value.trim();
+ if(!nm){alert('পরীক্ষা শুরু করার আগে আপনার নাম লিখুন।');return;}
+ document.getElementById('instructions').style.display='none';
+ document.getElementById('exam').style.display='block';started=true;
+ interval=setInterval(()=>{seconds--;let m=Math.floor(seconds/60),s=seconds%60;document.getElementById('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(seconds<=0){clearInterval(interval);submitExam(true);}},1000);
+ window.scrollTo(0,0);
+}
+let finalData=null;
+function submitExam(auto=false){
+ if(!started||finished)return;
+ if(!auto&&!confirm('আপনি কি নিশ্চিতভাবে পরীক্ষা জমা দিতে চান?'))return;
+ finished=true;clearInterval(interval);
+ let mc=0,bc=0,review='';
+ mcqs.forEach((q,i)=>{
+  const sel=document.querySelector('input[name="m'+(i+1)+'"]:checked');
+  const ans=sel?Number(sel.value):-1,ok=ans===q[2];if(ok)mc++;
+  review+=`<div class="review"><b>MCQ ${i+1}. ${q[0]}</b><p class="${ok?'correct':'wrong'}">${ok?'সঠিক':'ভুল/উত্তর দেওয়া হয়নি'} — সঠিক উত্তর: ${String.fromCharCode(65+q[2])}. ${q[1][q[2]]}</p><small>${q[3]}</small></div>`;
+ });
+ bcqs.forEach((q,i)=>{
+  const sels=[...document.querySelectorAll('input[name="b'+(i+1)+'"]:checked')].map(x=>Number(x.value)).sort();
+  const key=[...q[2]].sort(),ok=sels.length===key.length&&sels.every((v,j)=>v===key[j]);if(ok)bc++;
+  const correct=q[2].map(j=>String.fromCharCode(65+j)+'. '+q[1][j]).join('; ');
+  review+=`<div class="review"><b>BCQ ${i+1}. ${q[0]}</b><p class="${ok?'correct':'wrong'}">${ok?'সঠিক':'ভুল/আংশিক বা উত্তর দেওয়া হয়নি'} — সঠিক উত্তর: ${correct}</p><small>${q[3]}</small></div>`;
+ });
+ const total=mc+bc,percent=(total/50*100).toFixed(0);
+ document.getElementById('score').textContent=total+' / ৫০';
+ document.getElementById('details').innerHTML='MCQ: '+mc+'/২৫ | BCQ: '+bc+'/২৫<br>শতকরা নম্বর: '+percent+'%<br>পরীক্ষার্থী: '+escapeHtml(document.getElementById('student').value)+'<br>মোবাইল: '+escapeHtml(document.getElementById('mobile').value||'দেওয়া হয়নি')+(auto?'<br><b>সময় শেষ হওয়ায় পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হয়েছে।</b>':'');
+ document.getElementById('review').innerHTML=review;
+ document.getElementById('exam').style.display='none';document.getElementById('result').style.display='block';window.scrollTo(0,0);
+}
+function showReview(){document.getElementById('review').style.display='block';}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body></html>
